@@ -1,10 +1,13 @@
 ---
 name: recursive-upgrade
 description: "Use to run one recursive upgrade cycle on an app repo."
+version: 1.0.0
+author: Diogo Parente
 license: MIT
 metadata:
-  author: diogo
-  version: "1.0.0"
+  hermes:
+    tags: [harness, loop, upgrade, saas, product]
+    related_skills: [diogo-harness, improve-app, grow-app, improve-code-quality, conversion-optimization]
 ---
 
 # Recursive Upgrade
@@ -12,6 +15,12 @@ metadata:
 The loop that makes an app improve itself: one verified change per cycle, recorded so the next cycle starts
 from evidence instead of memory. Run it on a repo when asked ("run a cycle", "what's next for <app>") or on a
 schedule — daily for code health, weekly for product/growth.
+
+## When to Use
+
+- the user says "run a cycle", "what's next for <app>", "make it improve itself";
+- a scheduled run (daily code health, weekly product/growth);
+- after a deploy, once the metric window named in the last PRD closed.
 
 ## The cycle
 

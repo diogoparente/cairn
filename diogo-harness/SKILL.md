@@ -1,10 +1,13 @@
 ---
 name: diogo-harness
 description: "Use when picking the right journey or framework skill."
+version: 1.0.0
+author: Diogo Parente
 license: MIT
 metadata:
-  author: diogo
-  version: "1.0.0"
+  hermes:
+    tags: [harness, routing, product, saas, code]
+    related_skills: [recursive-upgrade, improve-app, grow-app, improve-code-quality, conversion-optimization]
 ---
 
 # Diogo harness
@@ -15,6 +18,12 @@ delegates code to the `omp` CLI, and wants a PRD before implementation and hones
 
 Load this skill first when a task is non-trivial: it picks the journey or framework and states the rules that
 apply to whatever you pick.
+
+## When to Use
+
+- a non-trivial task in Diogo's repos (code, product, growth) and you need to pick the right framework;
+- before loading a journey — this routes you to the right one;
+- unsure which rule applies: PRD, gates, verify, record — they are below.
 
 ## The house rules
 
