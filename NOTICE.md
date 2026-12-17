@@ -29,19 +29,22 @@ team-topologies, technical-documentation, top-design, traction-eos, web-typograp
 Copied from the Hermes skill library (`~/.hermes/skills`), MIT:
 
 - `ponytail` — smallest complete change (levels lite · full · ultra)
-- `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `simplify-code`, `spike`,
-  `codebase-inspection`, `production-readiness-audit`, `production-deploy-verification`
+- `test-driven-development`, `systematic-debugging`, `node-inspect-debugger`, `requesting-code-review`,
+  `simplify-code`, `spike`, `codebase-inspection`, `dogfood`, `production-readiness-audit`,
+  `production-deploy-verification`, `multi-tenant-subdomain-saas`, `mvp-fullstack`
 
 Authors per their frontmatter: Hermes Agent, adapted in parts from obra/superpowers and gsd-build.
 
-## Wondelai skills added after the first cut (4)
+## Wondelai skills added after the first cut (10)
 
 From the same `wondelai/skills` commit: `architecture-optimization`, `design-code-architecture`,
-`remove-technical-debt`, `technical-documentation`.
+`remove-technical-debt`, `technical-documentation`, `web-typography`, `top-design`, `scorecard-marketing`,
+`create-website`, `improve-website`, `grow-website`.
 
 ## Original (this repo)
 
 - `diogo-harness/SKILL.md` — the router and the house rules
 - `recursive-upgrade/SKILL.md` — the loop
+- `security-practices/SKILL.md` — the 12-check SaaS security review
 - `templates/` — the repo brief, the PRD and the ledger templates
 - `scripts/observe.sh` — the observe helper

@@ -81,6 +81,15 @@ apply to whatever you pick.
 | architecture before building | `design-code-architecture` (journey) |
 | debt paid down in place | `remove-technical-debt` (journey) |
 | docs a reader can follow | `technical-documentation` |
+| security review before merge | `security-practices` |
+| exploratory QA of the running web app | `dogfood` |
+| Node debugging with breakpoints | `node-inspect-debugger` |
+| multi-tenant subdomains + RLS | `multi-tenant-subdomain-saas` |
+| prototype → real DB/API layer | `mvp-fullstack` |
+| typography / type system for the web | `web-typography` |
+| award-level landing page | `top-design` |
+| quiz / scorecard lead funnel | `scorecard-marketing` |
+| website journey: create · improve · grow | `create-website`, `improve-website`, `grow-website` |
 
 Journeys ask one decision question per phase and keep state in `docs/` (`CUSTOMER.md`, `DESIGN.md`,
 `POSITIONING.md`, `IMPROVE-APP-PLAN.md` …). When you load one, run it **phase by phase** and resume from those

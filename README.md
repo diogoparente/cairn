@@ -14,14 +14,15 @@ gates that are never weakened, evidence after every change.
 |---|---|
 | **Router** (custom) | `diogo-harness` — the map: which journey or framework to load for a task, and the house rules |
 | **Loop** (custom) | `recursive-upgrade` — the cycle: observe → rank → PRD → build → verify → measure → record → repeat |
-| **Journeys** (wondelai) | `create-app`, `improve-app`, `grow-app`, `improve-code-quality`, `conversion-optimization`, `architecture-optimization`, `design-code-architecture`, `remove-technical-debt` |
+| **Journeys** (wondelai) | `create-app`, `improve-app`, `grow-app`, `improve-code-quality`, `conversion-optimization`, `architecture-optimization`, `design-code-architecture`, `remove-technical-debt`, `create-website`, `improve-website`, `grow-website` |
 | **Frameworks** (wondelai) | the 34 skills those journeys orchestrate (jobs-to-be-done, ux-heuristics, clean-code, clean-architecture, refactoring-patterns, refactoring-ui, cro-methodology, ddia-systems, system-design, …) |
-| **Judgment** (wondelai) | `obviously-awesome`, `mom-test`, `monetizing-innovation`, `one-page-marketing`, `harness-audit` |
-| **Engineering practice** (Hermes library) | `ponytail` (smallest complete change), `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `simplify-code`, `spike`, `codebase-inspection`, `production-readiness-audit`, `production-deploy-verification` |
+| **Judgment** (wondelai) | `obviously-awesome`, `mom-test`, `monetizing-innovation`, `one-page-marketing`, `harness-audit`, `web-typography`, `top-design`, `scorecard-marketing` |
+| **Engineering practice** (Hermes library) | `ponytail` (smallest complete change), `test-driven-development`, `systematic-debugging`, `node-inspect-debugger`, `requesting-code-review`, `simplify-code`, `spike`, `codebase-inspection`, `dogfood` (exploratory QA), `production-readiness-audit`, `production-deploy-verification`, `multi-tenant-subdomain-saas`, `mvp-fullstack` |
+| **Security** (custom) | `security-practices` — the 12-check SaaS security review (authz, secrets, XSS, payments, RLS, …) |
 | **Templates** | `templates/repo-brief.md` (copy to `<repo>/AGENTS.md`), `templates/docs/prd.md`, `templates/docs/upgrades.md` |
 | **Script** | `scripts/observe.sh` — collects the facts for phase 1 of the loop |
 
-58 skills: 47 wondelai (pinned `436074a`) + 9 from the Hermes skill library + 2 new.
+69 skills: 53 wondelai (pinned `436074a`) + 13 from the Hermes skill library + 3 new (router, loop, security).
 
 ## The loop
 
@@ -52,6 +53,11 @@ One change per cycle. Gates (typecheck · lint · test · build) never weakened.
 | docs a reader can follow | `technical-documentation` |
 | scalability: data, queues, partitions, failures | `ddia-systems`, `system-design` |
 | perceived speed in the browser | `high-perf-browser` |
+| exploratory QA of the running app | `dogfood` |
+| Node debugging with breakpoints | `node-inspect-debugger` |
+| a change touching auth, money or user data | `security-practices` |
+| SaaS multi-tenancy: subdomains + RLS | `multi-tenant-subdomain-saas` |
+| prototype → real DB and API | `mvp-fullstack` |
 
 ## Using it
 
@@ -79,8 +85,9 @@ scripts/observe.sh <repo>                          # phase 1 snapshot
 ```
 diogo-harness/       router skill (custom)
 recursive-upgrade/   loop skill (custom)
-<47 wondelai dirs>   copied from wondelai/skills @ 436074a (8 journeys + 34 frameworks + 5 judgment)
-<9 hermes dirs>      from the Hermes skill library (ponytail, tdd, systematic-debugging, …)
+<53 wondelai dirs>   copied from wondelai/skills @ 436074a
+<13 hermes dirs>     from the Hermes skill library (ponytail, tdd, systematic-debugging, …)
+security-practices/  custom security checklist
 templates/           repo-brief.md, docs/prd.md, docs/upgrades.md
 scripts/observe.sh
 LICENSE, NOTICE.md
