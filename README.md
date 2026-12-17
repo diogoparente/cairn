@@ -48,6 +48,8 @@ called by name when needed.
 bun ui/server.ts        # http://localhost:4321
 ```
 
+**Correr no Hermes** spawns `hermes -z "use harness — <repo>: <request>"` in the repo (log at `/tmp/harness-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes `docs/workflow.json`.
+
 Type your request in the **Pedido** box — *Copiar prompt* copies `use harness — <repo>: <your request>` to
 paste in the Hermes chat. (Gap is not the prompt: it is the problem statement the Frame step fills, with a
 number in Evidence.) Then pick a repo, see the 5-step stepper with the current step lit, the gap and its evidence, branch, the four
