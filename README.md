@@ -1,7 +1,8 @@
 # harness
 
-Diogo's agent harness: a curated slice of [wondelai/skills](https://github.com/wondelai/skills) re-cut around
-one loop that keeps making the SaaS portfolio better, one verified change at a time.
+Diogo's agent harness: a curated slice of [wondelai/skills](https://github.com/wondelai/skills) plus an
+engineering practice pack, re-cut around one loop that keeps making the SaaS portfolio better, one verified
+change at a time.
 
 **Who it is for.** A senior engineer who is also a solo founder: TypeScript, Next.js 16, Postgres + Drizzle,
 better-auth, bun; products ourday.io, Slottie, gbr, Lusit; coding delegated to the `omp` CLI; PRD first,
@@ -13,13 +14,14 @@ gates that are never weakened, evidence after every change.
 |---|---|
 | **Router** (custom) | `diogo-harness` — the map: which journey or framework to load for a task, and the house rules |
 | **Loop** (custom) | `recursive-upgrade` — the cycle: observe → rank → PRD → build → verify → measure → record → repeat |
-| **Journeys** (wondelai) | `create-app`, `improve-app`, `grow-app`, `improve-code-quality`, `conversion-optimization` |
-| **Frameworks** (wondelai) | the 33 skills those journeys orchestrate (jobs-to-be-done, ux-heuristics, clean-code, refactoring-ui, cro-methodology, …) |
+| **Journeys** (wondelai) | `create-app`, `improve-app`, `grow-app`, `improve-code-quality`, `conversion-optimization`, `architecture-optimization`, `design-code-architecture`, `remove-technical-debt` |
+| **Frameworks** (wondelai) | the 34 skills those journeys orchestrate (jobs-to-be-done, ux-heuristics, clean-code, clean-architecture, refactoring-patterns, refactoring-ui, cro-methodology, ddia-systems, system-design, …) |
 | **Judgment** (wondelai) | `obviously-awesome`, `mom-test`, `monetizing-innovation`, `one-page-marketing`, `harness-audit` |
+| **Engineering practice** (Hermes library) | `ponytail` (smallest complete change), `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `simplify-code`, `spike`, `codebase-inspection`, `production-readiness-audit`, `production-deploy-verification` |
 | **Templates** | `templates/repo-brief.md` (copy to `<repo>/AGENTS.md`), `templates/docs/prd.md`, `templates/docs/upgrades.md` |
 | **Script** | `scripts/observe.sh` — collects the facts for phase 1 of the loop |
 
-43 skills copied verbatim from wondelai/skills (pinned commit `436074a`) + 2 new ones.
+58 skills: 47 wondelai (pinned `436074a`) + 9 from the Hermes skill library + 2 new.
 
 ## The loop
 
@@ -31,6 +33,25 @@ gates that are never weakened, evidence after every change.
 
 One change per cycle. Gates (typecheck · lint · test · build) never weakened. Every cycle leaves a row in
 `docs/upgrades.md` so the next cycle starts from evidence instead of memory.
+
+## Engineering disciplines (the code-quality half)
+
+| Situation | Skill |
+|---|---|
+| any coding task — write, fix, refactor, review, pick a dependency | `ponytail` (lite · full · ultra) — the smallest change that fully solves it |
+| a behaviour change | `test-driven-development` — RED → GREEN → REFACTOR |
+| a bug you don't understand yet | `systematic-debugging` — 4 phases before touching code |
+| before commit / merge | `requesting-code-review` (security scan, gates, auto-fix) then `simplify-code` (4-agent cleanup of the recent diff) |
+| an idea that needs a cheap proof | `spike` — throwaway experiment |
+| how big the codebase is, where the LOC went | `codebase-inspection` (pygount) |
+| is it ready for real users? | `production-readiness-audit` |
+| did the change actually land in production? | `production-deploy-verification` |
+| codebase grown slow and tangled | `architecture-optimization` (journey: architecture + code quality + performance) |
+| pick the architecture before building | `design-code-architecture` (journey) |
+| aged codebase, debt paid down in place | `remove-technical-debt` (journey) |
+| docs a reader can follow | `technical-documentation` |
+| scalability: data, queues, partitions, failures | `ddia-systems`, `system-design` |
+| perceived speed in the browser | `high-perf-browser` |
 
 ## Using it
 
@@ -58,7 +79,8 @@ scripts/observe.sh <repo>                          # phase 1 snapshot
 ```
 diogo-harness/       router skill (custom)
 recursive-upgrade/   loop skill (custom)
-<43 skill dirs>      copied from wondelai/skills @ 436074a
+<47 wondelai dirs>   copied from wondelai/skills @ 436074a (8 journeys + 34 frameworks + 5 judgment)
+<9 hermes dirs>      from the Hermes skill library (ponytail, tdd, systematic-debugging, …)
 templates/           repo-brief.md, docs/prd.md, docs/upgrades.md
 scripts/observe.sh
 LICENSE, NOTICE.md
@@ -66,5 +88,6 @@ LICENSE, NOTICE.md
 
 ## Licence
 
-MIT. The copied skills are © Wondel.ai sp. z o.o. (see `LICENSE`, `NOTICE.md`). The custom skills, templates
-and script in this repo are original.
+MIT. The copied skills keep their origination: wondelai skills © Wondel.ai sp. z o.o. (see `LICENSE`,
+`NOTICE.md`), the Hermes-library skills are MIT (Hermes Agent / obra superpowers / gsd-build). The custom
+skills, templates and script in this repo are original.

@@ -69,6 +69,18 @@ apply to whatever you pick.
 | persuasion, honest influence | `influence-psychology` |
 | the small details that feel alive | `microinteractions` |
 | what the interface teaches users | `design-everyday-things` |
+| any coding task — smallest change that fully solves it | `ponytail` (lite · full · ultra) |
+| a behaviour change, test first | `test-driven-development` |
+| a bug you don't understand yet | `systematic-debugging` |
+| before commit / merge | `requesting-code-review`, then `simplify-code` |
+| a cheap proof of an idea | `spike` |
+| codebase size / LOC | `codebase-inspection` |
+| is it ready for real users? | `production-readiness-audit` |
+| did the change land in production? | `production-deploy-verification` |
+| codebase grown slow and tangled | `architecture-optimization` (journey) |
+| architecture before building | `design-code-architecture` (journey) |
+| debt paid down in place | `remove-technical-debt` (journey) |
+| docs a reader can follow | `technical-documentation` |
 
 Journeys ask one decision question per phase and keep state in `docs/` (`CUSTOMER.md`, `DESIGN.md`,
 `POSITIONING.md`, `IMPROVE-APP-PLAN.md` …). When you load one, run it **phase by phase** and resume from those

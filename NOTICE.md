@@ -23,6 +23,22 @@ good-strategy-bad-strategy, grow-business, grow-website, high-output-management,
 improve-website, negotiation, predictable-revenue, remove-technical-debt, scorecard-marketing,
 team-topologies, technical-documentation, top-design, traction-eos, web-typography.
 
+
+## Hermes library skills (9)
+
+Copied from the Hermes skill library (`~/.hermes/skills`), MIT:
+
+- `ponytail` — smallest complete change (levels lite · full · ultra)
+- `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `simplify-code`, `spike`,
+  `codebase-inspection`, `production-readiness-audit`, `production-deploy-verification`
+
+Authors per their frontmatter: Hermes Agent, adapted in parts from obra/superpowers and gsd-build.
+
+## Wondelai skills added after the first cut (4)
+
+From the same `wondelai/skills` commit: `architecture-optimization`, `design-code-architecture`,
+`remove-technical-debt`, `technical-documentation`.
+
 ## Original (this repo)
 
 - `diogo-harness/SKILL.md` — the router and the house rules
