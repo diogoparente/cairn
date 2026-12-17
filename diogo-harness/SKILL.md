@@ -1,6 +1,6 @@
 ---
 name: diogo-harness
-description: "Use when picking the right journey or framework for a Diogo task."
+description: "Use when picking the right journey or framework skill."
 license: MIT
 metadata:
   author: diogo
