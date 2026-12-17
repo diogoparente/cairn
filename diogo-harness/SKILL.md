@@ -1,108 +1,70 @@
 ---
 name: diogo-harness
-description: "Use when picking the right journey or framework skill."
-version: 1.0.0
+description: "Use on every task in Diogo's repos: the stable workflow."
+version: 2.0.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
-    tags: [harness, routing, product, saas, code]
-    related_skills: [recursive-upgrade, improve-app, grow-app, improve-code-quality, conversion-optimization]
+    tags: [workflow, harness, prd, gates, verify]
+    related_skills: [security-practices]
 ---
 
-# Diogo harness
+# The workflow
 
-The router for a solo founder who is also a senior engineer. Diogo builds a portfolio of small SaaS products
-(ourday.io, Slottie, gbr, Lusit) in TypeScript — Next.js 16 App Router, Postgres + Drizzle, better-auth, bun —
-delegates code to the `omp` CLI, and wants a PRD before implementation and honest gates after.
-
-Load this skill first when a task is non-trivial: it picks the journey or framework and states the rules that
-apply to whatever you pick.
+One workflow for every change in Diogo's repos. It is stable on purpose: the steps, the artifacts and the
+gates do not change with the task. Frameworks only add depth when a step is stuck; they never change the
+workflow.
 
 ## When to Use
 
-- a non-trivial task in Diogo's repos (code, product, growth) and you need to pick the right framework;
-- before loading a journey — this routes you to the right one;
-- unsure which rule applies: PRD, gates, verify, record — they are below.
+Load this at the start of every task in a Diogo repo — feature, fix, refactor, growth change. This skill is
+the workflow; nothing else is mandatory.
 
-## The house rules
+## The 5 steps
 
-1. **PRD first.** Anything beyond a one-liner gets `docs/prd/<slug>.md`: problem · evidence · scope ·
-   out-of-scope · acceptance criteria · metric · rollback. No PRD yet → write it before touching code.
-2. **Gates are sacred.** typecheck · lint · test · build. Never weaken a gate to pass (no skipped tests, no
-   disabled rules, no `--no-verify`). Report the real numbers.
-3. **Verify independently.** A green gate is not proof: re-read the diff, run the gates yourself, check the
-   acceptance criteria on the running app (responsive: `scrollWidth === clientWidth` at 375/768/1440).
-4. **One change per cycle.** If you found three problems, fix the smallest one that unblocks the metric.
-5. **Record it.** Every upgrade cycle ends with a row in `docs/upgrades.md`; the next cycle starts from it.
-6. **No secrets in output.** Never print, log or commit a credential or token.
+| # | Step | Do | Artifact | Gate before the next step |
+|---|---|---|---|---|
+| 1 | **Frame** | Read `AGENTS.md`, `docs/prd/`, `docs/readiness.json`, `docs/upgrades.md`; state the gap and its evidence | 3 lines in the reply | the gap has a number attached |
+| 2 | **Spec** | Write the PRD | `docs/prd/<slug>.md` | one cycle of scope · observable acceptance criteria · a metric |
+| 3 | **Build** | Branch `feat/<slug>` (or `fix/<slug>`) from `main`; closest smallest complete change; tests first for behaviour; delegate code to `omp` | branch + commits | **typecheck · lint · test · build** all green, real numbers |
+| 4 | **Verify** | Re-read the diff; run every gate yourself; check each criterion in the app; responsive 375/768/1440; `security-practices` if auth/money/user data; human review for auth, payments, migrations | evidence in the reply | every criterion checked — not "looks fine" |
+| 5 | **Land & record** | Commit `tipo(âmbito): …`; PR/merge; deploy if needed; measure after the window; one row in `docs/upgrades.md` | merged + ledger row | the ledger row exists |
 
-## Route the task
+## Rules
 
-| The task | Load |
+1. **PRD first** — no code before `docs/prd/<slug>.md` exists.
+2. **Gates are sacred** — typecheck · lint · test · build: never weaken one to pass. Report the exact numbers.
+3. **One change per cycle.**
+4. **Verify independently** of whoever wrote the code.
+5. **Record every cycle** — `docs/upgrades.md` is append-only.
+6. **No secrets** in output, logs or commits.
+7. **Say what was not verified** — plainly.
+
+## The loop
+
+After step 5, go back to step 1 and pick the next-highest gap:
+
+score = (users × frequency × severity) ÷ effort
+
+Stop when the top 3 gaps are below the bar, two cycles in a row failed, or a human says stop.
+
+## When stuck: load ONE skill, then come back
+
+| Stuck at | Load |
 |---|---|
-| "make this app better", feels rough, UX friction | `improve-app` (journey) |
-| "grow this app": activation, retention, referrals | `grow-app` (journey) |
-| code smells, weak tests, refactor, "clean this up" | `improve-code-quality` (journey) |
-| landing/funnel leaks, traffic but no signups | `conversion-optimization` (journey) |
-| a new product or app from scratch | `create-app` (journey) |
-| "do this repeatedly, without being asked" | `recursive-upgrade` (loop) |
-| positioning, what are we really selling | `obviously-awesome` |
-| talk to customers before building | `mom-test` |
-| pricing, willingness to pay | `monetizing-innovation`, `hundred-million-offers` |
-| homepage copy that converts | `storybrand-messaging`, `one-page-marketing`, `made-to-stick` |
-| interface audit with severity 0–4 | `ux-heuristics` |
-| layout, spacing, visual hierarchy | `refactoring-ui` |
-| "is this insanely great?" | `steve-jobs-design-review` |
-| habit loops, retention mechanics | `hooked-ux`, `improve-retention` |
-| which metric matters, analytics | `lean-analytics` |
-| experiments, MVPs, discovery interviews | `lean-startup`, `design-sprint`, `continuous-discovery`, `inspired-product`, `lean-ux` |
-| architecture, boundaries, data model | `clean-architecture`, `system-design`, `ddia-systems`, `domain-driven-design` |
-| legacy code with no tests | `working-with-legacy-code` |
-| clean code habits, refactor patterns | `clean-code`, `refactoring-patterns`, `software-design-philosophy`, `pragmatic-programmer` |
-| ship / release checklist | `release-it` |
-| agent harness, AGENTS.md, CI as an oracle | `harness-audit` |
-| perceived performance | `high-perf-browser` |
-| a tiny, opinionated product | `37signals-way` |
-| motivation design (autonomy, mastery, purpose) | `drive-motivation` |
-| iOS screen conventions | `ios-hig-design` |
-| persuasion, honest influence | `influence-psychology` |
-| the small details that feel alive | `microinteractions` |
-| what the interface teaches users | `design-everyday-things` |
-| any coding task — smallest change that fully solves it | `ponytail` (lite · full · ultra) |
-| a behaviour change, test first | `test-driven-development` |
-| a bug you don't understand yet | `systematic-debugging` |
-| before commit / merge | `requesting-code-review`, then `simplify-code` |
-| a cheap proof of an idea | `spike` |
-| codebase size / LOC | `codebase-inspection` |
-| is it ready for real users? | `production-readiness-audit` |
-| did the change land in production? | `production-deploy-verification` |
-| codebase grown slow and tangled | `architecture-optimization` (journey) |
-| architecture before building | `design-code-architecture` (journey) |
-| debt paid down in place | `remove-technical-debt` (journey) |
-| docs a reader can follow | `technical-documentation` |
-| security review before merge | `security-practices` |
-| exploratory QA of the running web app | `dogfood` |
-| Node debugging with breakpoints | `node-inspect-debugger` |
-| multi-tenant subdomains + RLS | `multi-tenant-subdomain-saas` |
-| prototype → real DB/API layer | `mvp-fullstack` |
-| typography / type system for the web | `web-typography` |
-| award-level landing page | `top-design` |
-| quiz / scorecard lead funnel | `scorecard-marketing` |
-| website journey: create · improve · grow | `create-website`, `improve-website`, `grow-website` |
+| Frame: what is the job / who cares | `jobs-to-be-done`, `mom-test`, `obviously-awesome` |
+| Frame: which metric matters | `lean-analytics` |
+| Build: the smallest complete change | `ponytail` |
+| Build: a behaviour change | `test-driven-development` |
+| Build: a bug you don't understand | `systematic-debugging` |
+| Build: architecture, boundaries, scaling | `clean-architecture`, `system-design`, `ddia-systems`, `architecture-optimization` |
+| Build: legacy code, technical debt | `working-with-legacy-code`, `remove-technical-debt` |
+| Verify: code review | `requesting-code-review`, `simplify-code` |
+| Verify: security | `security-practices` |
+| Verify: production readiness | `production-readiness-audit`, `production-deploy-verification` |
+| Product: the app feels rough | `improve-app`, `ux-heuristics`, `refactoring-ui` |
+| Growth: funnel, retention | `grow-app`, `conversion-optimization` |
+| A cheap proof of an idea | `spike` |
 
-Journeys ask one decision question per phase and keep state in `docs/` (`CUSTOMER.md`, `DESIGN.md`,
-`POSITIONING.md`, `IMPROVE-APP-PLAN.md` …). When you load one, run it **phase by phase** and resume from those
-files — do not improvise around it.
-
-## The loop in one line
-
-`recursive-upgrade` = observe → rank → PRD → build → verify → measure → record → repeat, one verified change
-per pass, ledger in `docs/upgrades.md`.
-
-## What a good hand-off looks like
-
-- the PRD (or ledger row) names the evidence and the metric;
-- gates: exact numbers (typecheck 0 · lint 0 · tests N pass / N fail · build 0);
-- the user-visible change described in one sentence and checked in the browser;
-- anything not verified says so plainly.
+Those live in the global skill library — call them by name. The workflow above is the contract.
