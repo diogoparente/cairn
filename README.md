@@ -3,7 +3,7 @@
 Diogo's lean agent harness: **one stable workflow** — five steps, one PRD template, one ledger, one gate
 checklist. Nothing else is mandatory.
 
-The workflow lives in **`diogo-harness/SKILL.md`** — that single file is the contract. Change it only when
+The workflow lives in **`harness/SKILL.md`** — that single file is the contract. Change it only when
 the process itself changes, on purpose.
 
 ## The workflow
@@ -29,20 +29,33 @@ no secrets. When a step is stuck, the skill names ONE framework to load, then yo
 
 | File | What it is |
 |---|---|
-| `diogo-harness/SKILL.md` | the workflow — the only skill that always loads |
+| `harness/SKILL.md` | the workflow — the only skill that always loads |
 | `security-practices/SKILL.md` | the 12-check gate for auth / money / user data changes |
 | `templates/repo-brief.md` | copy to `<repo>/AGENTS.md` — commands, invariants, definition of done |
 | `templates/docs/prd.md` | the PRD template |
 | `templates/docs/upgrades.md` | the append-only cycle ledger |
+| `templates/docs/workflow.json` | the cycle state the dashboard reads/writes |
 | `scripts/observe.sh` | collects the facts for step 1 (git, gates, readiness, ledger) |
+| `ui/` | the dashboard — `bun ui/server.ts` → http://localhost:4321 |
 
 Two skills, three templates, one script. No bundled framework library: the deep skills (ponytail, TDD,
 systematic-debugging, clean-architecture, the wondelai journeys, …) are in the global skill library and are
 called by name when needed.
 
+## Dashboard
+
+```bash
+bun ui/server.ts        # http://localhost:4321
+```
+
+Pick a repo, see the 5-step stepper with the current step lit, the gap and its evidence, branch, the four
+gate chips, the PRD chips and the ledger table. Click a step to move the cycle; edit any field and it saves
+itself to `docs/workflow.json`; **Novo ciclo** bumps the cycle and clears the fields. It scans
+`$WORKFLOW_ROOT` (default `~/projects`) for git repos.
+
 ## Using it
 
-**Hermes** — say *"use diogo-harness"* at the start of a task; it runs the five steps. `security-practices`
+**Hermes** — say *"use harness"* at the start of a task; it runs the five steps. `security-practices`
 loads for auth/money/data changes.
 
 **In a repo** (once):

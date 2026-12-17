@@ -4,10 +4,11 @@
 
 Everything here is original:
 
-- `diogo-harness/SKILL.md` — the workflow
+- `harness/SKILL.md` — the workflow
 - `security-practices/SKILL.md` — the 12-check security gate
 - `templates/` — repo brief, PRD, upgrades ledger
 - `scripts/observe.sh` — step-1 facts helper
+- `ui/` — the dashboard (server.ts + index.html)
 
 ## v1 (archived at tag `archive-v1-full`, commit 7e44b91)
 

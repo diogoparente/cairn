@@ -1,5 +1,5 @@
 ---
-name: diogo-harness
+name: harness
 description: "Use on every task in Diogo's repos: the stable workflow."
 version: 2.0.0
 author: Diogo Parente
@@ -40,6 +40,14 @@ the workflow; nothing else is mandatory.
 5. **Record every cycle** — `docs/upgrades.md` is append-only.
 6. **No secrets** in output, logs or commits.
 7. **Say what was not verified** — plainly.
+8. **Write the state** — after each step update `docs/workflow.json` (template `templates/docs/workflow.json`);
+   the dashboard (`ui/`) reads it.
+
+## The dashboard
+
+`bun ui/server.ts` → http://localhost:4321. One repo at a time: the 5-step stepper with the current step
+highlighted, the gap and its evidence, branch, the four gate results, the ledger and the PRDs. Click a step
+to move the cycle, edit fields, start the next cycle — it writes `docs/workflow.json`.
 
 ## The loop
 

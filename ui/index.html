@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>harness — workflow</title>
+<style>
+  :root {
+    --bg: #0b0e13;
+    --panel: #11151c;
+    --line: #1f2630;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, .14);
+    --good: #3fb950;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px; border-bottom: 1px solid var(--line);
+  }
+  .brand { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 600; }
+  .brand span { color: var(--muted); margin-left: 6px; }
+  select, input, textarea, button { font: inherit; color: var(--text); }
+  select {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 10px;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 22px; display: grid; gap: 16px; }
+
+  /* stepper */
+  .stepper { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .step {
+    text-align: left; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 12px 10px; position: relative; transition: border-color .12s;
+  }
+  .step:hover { border-color: #303a48; }
+  .step .num { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .step .name { font-weight: 650; margin-top: 2px; }
+  .step .hint { color: var(--muted); font-size: 12px; margin-top: 3px; min-height: 32px; }
+  .step.on { border-color: var(--accent); background: var(--accent-soft); }
+  .step.on .num, .step.on .hint { color: var(--accent); }
+  .step.done .num { color: var(--good); }
+  .step.done::after {
+    content: "✓"; position: absolute; top: 10px; right: 10px; color: var(--good); font-size: 12px;
+  }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+  }
+  .cols { display: grid; grid-template-columns: 1fr 260px; gap: 16px; }
+  label.field { display: block; margin-bottom: 12px; }
+  label.field > span { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], textarea {
+    width: 100%; background: #0d1117; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 10px; resize: vertical;
+  }
+  textarea { min-height: 64px; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .gates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 4px; }
+  .gate span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .gate input { width: 100%; background: #0d1117; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+
+  .side .k { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .side .big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+  button.act {
+    width: 100%; margin-top: 14px; cursor: pointer;
+    background: var(--accent); color: #06121f; font-weight: 650;
+    border: 0; border-radius: 9px; padding: 9px 12px;
+  }
+  button.act:hover { filter: brightness(1.08); }
+  button.ghost {
+    width: 100%; margin-top: 8px; cursor: pointer; background: none;
+    border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; color: var(--muted);
+  }
+  h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  td:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .muted { color: var(--muted); }
+  .empty { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 0 0 24px; }
+  @media (max-width: 760px) {
+    .stepper { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; }
+    .gates { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">harness <span>workflow</span></div>
+  <select id="repo" title="repo"></select>
+</header>
+
+<main>
+  <section class="stepper" id="stepper"></section>
+
+  <section class="cols">
+    <div class="card">
+      <label class="field"><span>Gap (what is missing)</span>
+        <input type="text" id="gap" placeholder="e.g. checkout drop-off: 60% leave at the address step">
+      </label>
+      <label class="field"><span>Evidence (the number)</span>
+        <textarea id="evidence" placeholder="e.g. 1 240 sessions → 496 completed · funnel 40%"></textarea>
+      </label>
+      <div class="row2">
+        <label class="field"><span>Slug</span>
+          <input type="text" id="slug" placeholder="checkout-drop-off">
+        </label>
+        <label class="field"><span>Branch</span>
+          <input type="text" id="branch" placeholder="feat/checkout-drop-off">
+        </label>
+      </div>
+      <div class="gates">
+        <label class="gate"><span>typecheck</span><input id="g-typecheck" placeholder="0"></label>
+        <label class="gate"><span>lint</span><input id="g-lint" placeholder="0"></label>
+        <label class="gate"><span>test</span><input id="g-test" placeholder="144 pass"></label>
+        <label class="gate"><span>build</span><input id="g-build" placeholder="0"></label>
+      </div>
+    </div>
+
+    <aside class="card side">
+      <div class="k">Cycle</div>
+      <div class="big" id="cycle">–</div>
+      <div class="k" style="margin-top: 10px">Artifacts</div>
+      <div class="chips" id="prds"></div>
+      <button class="act" id="new-cycle">Novo ciclo</button>
+      <button class="ghost" id="reload">Recarregar</button>
+      <div class="muted" id="updated" style="font-size: 12px; margin-top: 10px"></div>
+    </aside>
+  </section>
+
+  <section class="card">
+    <h2>Ledger · docs/upgrades.md</h2>
+    <div id="ledger"></div>
+  </section>
+
+  <footer>click a step to move the cycle · edits save themselves</footer>
+</main>
+
+<script>
+const STEPS = [
+  { name: "Frame",        hint: "read the repo · state the gap + evidence" },
+  { name: "Spec",         hint: "docs/prd/<slug>.md" },
+  { name: "Build",        hint: "branch · smallest change · gates" },
+  { name: "Verify",       hint: "gates yourself · criteria · security" },
+  { name: "Land & record", hint: "merge · measure · ledger row" },
+];
+let detail = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function jget(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.statusText); return r.json(); }
+async function jsave(patch) {
+  const r = await fetch("/api/state", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ repo: detail.repo, patch }),
+  });
+  const out = await r.json();
+  detail.state = out.state;
+  render();
+}
+
+function emptyState() { return { cycle: 1, slug: "", gap: "", evidence: "", step: 0, branch: "", gates: {}, updated: "" }; }
+
+function renderStepper(st) {
+  $("stepper").innerHTML = STEPS.map((s, i) => {
+    const cls = i === st.step ? "step on" : (i < st.step ? "step done" : "step");
+    return `<button class="${cls}" data-step="${i}">
+      <div class="num">${String(i + 1).padStart(2, "0")}</div>
+      <div class="name">${esc(s.name)}</div>
+      <div class="hint">${esc(s.hint)}</div>
+    </button>`;
+  }).join("");
+  for (const el of $("stepper").querySelectorAll("[data-step]")) {
+    el.onclick = () => jsave({ step: Number(el.dataset.step) });
+  }
+}
+
+function parseLedger(md) {
+  const rows = md.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|"));
+  if (rows.length < 2) return null;
+  const cells = (l) => l.split("|").slice(1, -1).map((c) => c.trim());
+  const header = cells(rows[0]);
+  const body = rows.slice(2).map(cells);
+  return { header, body };
+}
+
+function render() {
+  const st = detail.state ?? emptyState();
+  renderStepper(st);
+  $("gap").value = st.gap ?? "";
+  $("evidence").value = st.evidence ?? "";
+  $("slug").value = st.slug ?? "";
+  $("branch").value = st.branch ?? "";
+  for (const k of ["typecheck", "lint", "test", "build"]) $("g-" + k).value = (st.gates || {})[k] ?? "";
+  $("cycle").textContent = st.cycle ?? "–";
+  $("updated").textContent = st.updated ? "updated " + st.updated.slice(0, 16).replace("T", " ") : "";
+
+  const prds = detail.prds || [];
+  $("prds").innerHTML = prds.length
+    ? prds.slice(0, 8).map((p) => `<span class="chip">${esc(p)}</span>`).join("")
+    : `<span class="chip">no docs/prd/ yet</span>`;
+
+  const led = parseLedger(detail.ledger || "");
+  if (!led) {
+    $("ledger").innerHTML = `<div class="empty">Sem ledger ainda — cria <code>docs/upgrades.md</code> a partir de templates/docs/upgrades.md.</div>`;
+  } else {
+    $("ledger").innerHTML =
+      `<table><thead><tr>${led.header.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
+      led.body.map((r) => `<tr>${led.header.map((_, i) => `<td>${esc(r[i] ?? "")}</td>`).join("")}</tr>`).join("") +
+      `</tbody></table>`;
+  }
+}
+
+async function loadRepo(repo) {
+  detail = await jget("/api/repo?repo=" + encodeURIComponent(repo));
+  detail.state = detail.state ?? emptyState();
+  localStorage.setItem("workflow.repo", repo);
+  $("repo").value = repo;
+  render();
+}
+
+async function boot() {
+  const list = await jget("/api/repos");
+  $("repo").innerHTML = list.map((r) => `<option value="${esc(r.name)}">${esc(r.name)}${r.state ? " · " + esc(r.state.slug || "cycle " + r.state.cycle) : ""}</option>`).join("");
+  const want = localStorage.getItem("workflow.repo");
+  const pick = (want && list.some((r) => r.name === want)) ? want : (list.find((r) => r.state) || list[0])?.name;
+  if (!pick) { $("stepper").innerHTML = `<div class="empty">Nenhum repo em ${"~/projects"}</div>`; return; }
+  await loadRepo(pick);
+
+  $("repo").onchange = () => loadRepo($("repo").value);
+  const save = () => jsave({
+    gap: $("gap").value, evidence: $("evidence").value, slug: $("slug").value, branch: $("branch").value,
+    gates: { typecheck: $("g-typecheck").value, lint: $("g-lint").value, test: $("g-test").value, build: $("g-build").value },
+  });
+  for (const id of ["gap", "evidence", "slug", "branch", "g-typecheck", "g-lint", "g-test", "g-build"]) $(id).addEventListener("change", save);
+  $("new-cycle").onclick = () => jsave({ cycle: (detail.state.cycle || 1) + 1, slug: "", gap: "", evidence: "", branch: "", step: 0, gates: { typecheck: "", lint: "", test: "", build: "" } });
+  $("reload").onclick = () => loadRepo(detail.repo);
+}
+
+boot();
+</script>
+</body>
+</html>
