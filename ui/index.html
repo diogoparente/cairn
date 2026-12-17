@@ -114,6 +114,7 @@
   <section class="card promptbar">
     <input id="prompt" placeholder="O que queres fazer? — o teu pedido; gera o prompt para o Hermes">
     <button id="copy-prompt">Copiar prompt</button>
+    <button id="run-hermes">Correr no Hermes</button>
     <span class="toast" id="toast"></span>
   </section>
 
@@ -221,6 +222,7 @@ function render() {
   for (const k of ["typecheck", "lint", "test", "build"]) $("g-" + k).value = (st.gates || {})[k] ?? "";
   $("cycle").textContent = st.cycle ?? "–";
   $("updated").textContent = st.updated ? "updated " + st.updated.slice(0, 16).replace("T", " ") : "";
+  if (detail.run) $("updated").textContent = "a correr · desde " + detail.run.started.slice(11, 16);
 
   const prds = detail.prds || [];
   $("prds").innerHTML = prds.length
@@ -272,6 +274,30 @@ async function boot() {
   };
   $("copy-prompt").onclick = doCopy;
   $("prompt").addEventListener("keydown", (e) => { if (e.key === "Enter") doCopy(); });
+
+  async function poll() {
+    if (!detail) return;
+    const ae = document.activeElement;
+    if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA")) return;
+    try {
+      detail = await jget("/api/repo?repo=" + encodeURIComponent(detail.repo));
+      detail.state = detail.state ?? emptyState();
+      render();
+    } catch (e) {}
+  }
+  setInterval(poll, 3000);
+
+  $("run-hermes").onclick = async () => {
+    const p = $("prompt").value.trim();
+    if (!p) { $("toast").textContent = "escreve o pedido primeiro"; return; }
+    const r = await fetch("/api/run", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ repo: detail.repo, prompt: p }),
+    });
+    const out = await r.json();
+    $("toast").textContent = out.ok ? "a correr…" : (out.error === "already running" ? "já está a correr" : (out.error || "erro"));
+    poll();
+  };
 }
 
 boot();

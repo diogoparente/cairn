@@ -1,8 +1,9 @@
 // ui/server.ts — the harness dashboard (Bun, zero deps).
 // Usage: bun ui/server.ts      env: WORKFLOW_ROOT=~/projects  WORKFLOW_PORT=4321
 import { serve } from "bun";
-import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
+import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync, statSync, openSync } from "node:fs";
 import { join } from "node:path";
+import { spawn } from "node:child_process";
 
 const ROOT = process.env.WORKFLOW_ROOT ?? join(process.env.HOME ?? "", "projects");
 const PORT = Number(process.env.WORKFLOW_PORT ?? 4321);
@@ -30,6 +31,20 @@ const EMPTY: State = {
   gates: { typecheck: "", lint: "", test: "", build: "" },
   updated: "",
 };
+
+type Run = { pid: number; started: string; log: string };
+const runs = new Map<string, Run>();
+
+function alive(pid: number): boolean {
+  try { process.kill(pid, 0); return true; } catch { return false; }
+}
+
+function runOf(repo: string): Run | null {
+  const r = runs.get(repo);
+  if (!r) return null;
+  if (!alive(r.pid)) { runs.delete(repo); return null; }
+  return r;
+}
 
 function repos(): string[] {
   try {
@@ -110,7 +125,34 @@ serve({
         state: readState(repo),
         ledger: ledger(repo),
         prds: prds(repo),
+        run: runOf(repo),
       });
+    }
+    if (url.pathname === "/api/run" && req.method === "POST") {
+      const body = (await req.json()) as { repo?: string; prompt?: string };
+      const repo = body.repo ?? "";
+      const prompt = (body.prompt ?? "").trim();
+      if (!repos().includes(repo)) return new Response("unknown repo", { status: 404 });
+      if (!prompt) return Response.json({ ok: false, error: "no prompt" }, { status: 400 });
+      const cur = runOf(repo);
+      if (cur) return Response.json({ ok: false, error: "already running", run: cur }, { status: 409 });
+      const log = `/tmp/harness-run-${repo}.log`;
+      const fd = openSync(log, "w");
+      const child = spawn("hermes", ["-z", `use harness — ${repo}: ${prompt}`], {
+        cwd: join(ROOT, repo),
+        detached: true,
+        stdio: ["ignore", fd, fd],
+      });
+      child.unref();
+      const run: Run = { pid: child.pid ?? 0, started: new Date().toISOString(), log };
+      runs.set(repo, run);
+      return Response.json({ ok: true, run });
+    }
+    if (url.pathname === "/api/log") {
+      const repo = url.searchParams.get("repo") ?? "";
+      if (!repos().includes(repo)) return new Response("unknown repo", { status: 404 });
+      const f = `/tmp/harness-run-${repo}.log`;
+      return Response.json({ log: existsSync(f) ? readFileSync(f, "utf8").slice(-4000) : "" });
     }
     if (url.pathname === "/api/state" && req.method === "POST") {
       const body = (await req.json()) as { repo?: string; patch?: Partial<State> };
