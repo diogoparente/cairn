@@ -48,7 +48,9 @@ called by name when needed.
 bun ui/server.ts        # http://localhost:4321
 ```
 
-Pick a repo, see the 5-step stepper with the current step lit, the gap and its evidence, branch, the four
+Type your request in the **Pedido** box — *Copiar prompt* copies `use harness — <repo>: <your request>` to
+paste in the Hermes chat. (Gap is not the prompt: it is the problem statement the Frame step fills, with a
+number in Evidence.) Then pick a repo, see the 5-step stepper with the current step lit, the gap and its evidence, branch, the four
 gate chips, the PRD chips and the ledger table. Click a step to move the cycle; edit any field and it saves
 itself to `docs/workflow.json`; **Novo ciclo** bumps the cycle and clears the fields. It scans
 `$WORKFLOW_ROOT` (default `~/projects`) for git repos.
