@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dph",
+  "version": "3.2.0",
+  "description": "dph \u2014 Diogo Parente's harness: one mode (dph-mode) and four principles \u2014 scalability, UX, security, verification \u2014 around a five-step loop.",
+  "author": {
+    "name": "Diogo Parente"
+  },
+  "homepage": "https://github.com/diogoparente/dph",
+  "repository": "https://github.com/diogoparente/dph",
+  "license": "MIT",
+  "keywords": [
+    "dph",
+    "dph-mode",
+    "harness",
+    "principles",
+    "scalability",
+    "ux",
+    "security",
+    "verification"
+  ]
+}

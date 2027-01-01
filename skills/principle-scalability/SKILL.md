@@ -1,19 +1,20 @@
 ---
-name: dph-scalability
-description: "dph pillar — data, queries, queues, limits: does it hold at 100×?"
-version: 1.0.0
+name: principle-scalability
+description: "Apply when a change touches data, queries, queues or limits: does it hold at 100×?"
+disable-model-invocation: true
+version: 1.1.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
     tags: [dph, scalability, database, queues, performance, architecture]
-    related_skills: [dph, system-design, ddia-systems, clean-architecture]
+    related_skills: [dph-mode, principle-verification, system-design, ddia-systems, clean-architecture]
 ---
 
 # Scalability — make it hold at 100×
 
-The scalability pillar of the dph. Run it on any schema, query, endpoint, job or cache change — and on
-any surface that will see more load.
+A dph principle. Apply it on any schema, query, endpoint, job or cache change — and on any surface that
+will see more load.
 
 ## The checks
 

@@ -1,18 +1,19 @@
 ---
-name: dph-ux
-description: "dph pillar — every screen, state, flow and word: the UX gate."
-version: 1.0.0
+name: principle-ux
+description: "Apply on any screen, flow or copy change: is the user's path unbroken?"
+disable-model-invocation: true
+version: 1.1.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
     tags: [dph, ux, accessibility, responsive, copy, states]
-    related_skills: [dph, ux-heuristics, refactoring-ui, improve-app]
+    related_skills: [dph-mode, principle-verification, ux-heuristics, refactoring-ui, improve-app]
 ---
 
 # UX — the user's path, checked
 
-The UX pillar of the dph. Run it on any screen, flow, form or copy change — and before shipping UI.
+A dph principle. Apply it on any screen, flow, form or copy change — and before shipping UI.
 
 ## The checks
 

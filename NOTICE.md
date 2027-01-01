@@ -4,8 +4,8 @@
 
 Everything here is original:
 
-- `dph/SKILL.md` — the mode: the workflow and the four pillars
-- `scalability/SKILL.md`, `ux/SKILL.md`, `security/SKILL.md`, `verification/SKILL.md` — the pillar checks
+- `skills/dph-mode/SKILL.md` — the mode: the loop and the four principles
+- `skills/principle-scalability/SKILL.md`, `skills/principle-ux/SKILL.md`, `skills/principle-security/SKILL.md`, `skills/principle-verification/SKILL.md` — the principle checks
 - `templates/` — repo brief, PRD, upgrades ledger
 - `scripts/observe.sh` — step-1 facts helper
 - `ui/` — the dashboard (server.ts + index.html)

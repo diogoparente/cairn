@@ -1,19 +1,20 @@
 ---
-name: dph-security
-description: "dph pillar — auth, money, user data, tenancy: the security gate."
-version: 2.0.0
+name: principle-security
+description: "Apply when a change touches auth, money, user data or tenancy: can it be broken?"
+disable-model-invocation: true
+version: 2.1.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
     tags: [dph, security, owasp, saas, auth, rls, secrets, review]
-    related_skills: [dph, dph-verification, requesting-code-review, production-readiness-audit]
+    related_skills: [dph-mode, principle-verification, requesting-code-review, production-readiness-audit]
 ---
 
 # Security — the gate
 
-The security pillar of the dph. Run it on any change that touches auth, sessions, money, user data,
-uploads, tenancy or dependencies — and before a launch.
+A dph principle. Apply it on any change that touches auth, sessions, money, user data, uploads, tenancy or
+dependencies — and before a launch.
 
 ## The 12 checks
 

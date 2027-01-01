@@ -1,30 +1,37 @@
 # dph
 
-dph (Diogo Parente's harness) — my lean agent harness: **four priorities — scalability, UX, security, verification — and one workflow**
-(five steps, one PRD template, one ledger, one gate checklist). Five skills, not a framework library.
+**dph** — Diogo Parente's harness. A small pstack-style plugin: one **mode** and four **principles** —
+scalability, UX, security, verification — around a five-step loop. Five skills, not a framework library.
 
-The contract lives in **`dph/SKILL.md`** (the mode). Each priority has a pillar skill
-(`dph-scalability`, `dph-ux`, `dph-security`, `dph-verification`) that loads only when the change touches it.
+```
+dph-mode  ──►  principle-scalability
+          ├──►  principle-ux
+          ├──►  principle-security
+          └──►  principle-verification
+```
+
+The mode (`skills/dph-mode/SKILL.md`) holds the loop and the rules; each principle loads only when the
+change touches it.
 
 ## The idea
 
-Model quality is table stakes; what decides the result is the harness around it. dph names the
-things that actually decide whether a change holds in production — and turns each into a checklist:
+Model quality is table stakes; what decides the result is the harness around it. dph names the things that
+decide whether a change holds in production and turns each into a principle with a checklist:
 
-| Pillar | Question | Where |
+| Principle | Question | Where |
 |---|---|---|
-| **Scalability** | Does it hold at 100×? | `dph-scalability/SKILL.md` |
-| **UX** | Is the user's path unbroken? | `dph-ux/SKILL.md` |
-| **Security** | Can auth, money or user data be broken? | `dph-security/SKILL.md` |
-| **Verification** | Prove it; don't claim it. | `dph-verification/SKILL.md` |
+| **Scalability** | Does it hold at 100×? | `skills/principle-scalability/SKILL.md` |
+| **UX** | Is the user's path unbroken? | `skills/principle-ux/SKILL.md` |
+| **Security** | Can auth, money or user data be broken? | `skills/principle-security/SKILL.md` |
+| **Verification** | Prove it; don't claim it. | `skills/principle-verification/SKILL.md` |
 
-It is deliberately similar to a pstack/poteto-mode-style mode, only leaner: one always-loaded mode plus
-four pillars. The deep frameworks (clean-architecture, TDD, jobs-to-be-done, …) stay in the global skill
-library and are called by name when a step is stuck — never copied here.
+It is deliberately similar to pstack (poteto-mode + principles), only leaner: one mode plus four
+principles. The deep framework skills (clean-architecture, TDD, jobs-to-be-done, …) stay in the global
+skill library and are called by name when a step is stuck — never copied here.
 
 Language: everything in this repo — docs, UI copy, commit messages — is written in English.
 
-## The workflow
+## The loop
 
 ```
 1 Frame ──► 2 Spec ──► 3 Build ──► 4 Verify ──► 5 Land & record
@@ -35,9 +42,9 @@ Language: everything in this repo — docs, UI copy, commit messages — is writ
 | # | Step | Artifact | Gate before the next step |
 |---|---|---|---|
 | 1 | **Frame** — read the repo state; state the gap with its evidence | 3 lines | the gap has a number |
-| 2 | **Spec** — write the PRD (scope, non-goals, criteria, metric, pillars touched) | `docs/prd/<slug>.md` | criteria observable · metric named |
+| 2 | **Spec** — write the PRD (scope, non-goals, criteria, metric, principles touched) | `docs/prd/<slug>.md` | criteria observable · metric named |
 | 3 | **Build** — branch, smallest complete change, tests first, `omp` | branch + commits | typecheck · lint · test · build green |
-| 4 | **Verify** — gates yourself, criteria in the app, pillars' checklists | evidence | every criterion checked |
+| 4 | **Verify** — gates yourself, criteria in the app, principles' checklists | evidence | every criterion checked |
 | 5 | **Land & record** — commit, PR, deploy, measure | `docs/upgrades.md` row | ledger row exists |
 
 Rules: PRD first · gates never weakened · one change per cycle · verify independently · record every cycle ·
@@ -47,11 +54,12 @@ no secrets.
 
 | File | What it is |
 |---|---|
-| `dph/SKILL.md` | the mode — the only skill that always loads (workflow + which pillar to load) |
-| `dph-scalability/SKILL.md` | the 12-check scalability pillar (data, queries, queues, limits) |
-| `dph-ux/SKILL.md` | the 12-check UX pillar (states, copy, a11y, responsive, feedback) |
-| `dph-security/SKILL.md` | the 12-check security pillar (auth, money, user data, tenancy) |
-| `dph-verification/SKILL.md` | the verification pillar (gates, tests, oracle, evidence) |
+| `plugin.json` | the Agent Plugins v1 manifest — dph installs as a Hermes plugin |
+| `skills/dph-mode/SKILL.md` | the mode (workflow + which principle to load) |
+| `skills/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
+| `skills/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
+| `skills/principle-security/SKILL.md` | auth, money, user data, tenancy |
+| `skills/principle-verification/SKILL.md` | gates, tests, oracle, evidence |
 | `templates/repo-brief.md` | copy to `<repo>/AGENTS.md` — commands, invariants, definition of done |
 | `templates/docs/prd.md` | the PRD template |
 | `templates/docs/upgrades.md` | the append-only cycle ledger |
@@ -61,9 +69,15 @@ no secrets.
 
 ## Using it
 
-**Hermes** — say *"use dph"* at the start of a task; it runs the five steps and loads the pillar the
-change touches. Install from this repo: copy the five skill folders into `~/.hermes/global-skills/` (or add
-this repo to `skills.external_dirs`).
+**Hermes** — install it as a plugin and enable it:
+
+```bash
+hermes plugins install diogoparente/dph
+hermes plugins enable dph
+```
+
+Then say *"use dph"* at the start of a task: it runs the five steps and loads the principle the change
+touches. (`skills/` also works as a skills directory for anything that reads SKILL.md files.)
 
 **In a repo** (once):
 
@@ -72,8 +86,6 @@ cp templates/repo-brief.md <repo>/AGENTS.md
 cp templates/docs/upgrades.md <repo>/docs/upgrades.md
 scripts/observe.sh <repo>
 ```
-
-**Any agent (Claude Code, Codex, Cursor, Hermes)**: `npx skills add diogoparente/dph --all --global`.
 
 ## Dashboard
 
@@ -95,8 +107,9 @@ fields. It scans `$WORKFLOW_ROOT` (default `~/projects`) for git repos.
 
 - **v1** copied 69 skills into the repo (bloated).
 - **v2** kept only the workflow (`harness` + `security-practices`).
-- **v3** (this one) adds the four pillars — scalability, UX, security, verification — and folds
-  `security-practices` into `dph-security`. Five skills total.
+- **v3** renamed to dph; added four pillars (scalability, UX, security, verification).
+- **v3.2** (this one) becomes a small pstack-style plugin: `dph-mode` + four `principle-*` skills under
+  `skills/`, with `plugin.json`. Five skills total.
 
 ## Licence
 
