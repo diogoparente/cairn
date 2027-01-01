@@ -27,7 +27,7 @@ decide whether a change holds in production and turns each into a principle with
 
 It is deliberately similar to pstack (poteto-mode + principles), only leaner: one mode plus four
 principles, each built on a base of pstack principles (see *The base* in each skill and `NOTICE.md`).
-Runtime-agnostic: nothing in `skills/` assumes Hermes, Claude Code, Codex, omp, a language or a framework.
+Runtime-agnostic: nothing in `skills/` assumes an agent program, a language or a framework.
 Deep framework skills stay elsewhere and are called by name only when a step is stuck — never copied here.
 
 Language: everything in this repo — docs, UI copy, commit messages — is written in English.
@@ -70,16 +70,11 @@ no secrets.
 
 ## Using it
 
-**Any agent** (Claude Code, Codex, omp, Hermes, …) — point it at `skills/` (`dph-mode` + the four
+**Any agent** — point it at `skills/` (`dph-mode` + the four
 `principle-*` skills; plain `SKILL.md` files with no runtime-specific tools, paths or commands), then say
 *"use dph"* at the start of a task: it runs the five steps and loads the principle the change touches.
 
-**Hermes** — install it as a plugin and enable it:
-
-```bash
-hermes plugins install diogoparente/dph
-hermes plugins enable dph
-```
+**Hermes** — `hermes plugins install diogoparente/dph`, then `hermes plugins enable dph`.
 
 **In a repo** (once):
 
@@ -92,9 +87,10 @@ then run `scripts/observe.sh <repo>` for the step-1 facts.
 bun ui/server.ts        # http://localhost:4321
 ```
 
-**Run agent** spawns the runtime in `DPH_AGENT_CMD` (default `hermes -z`; e.g. `codex exec`, `omp -p`)
-with `use dph — <repo>: <request>` in the repo (log at `/tmp/dph-run-<repo>.log`), and the page polls every
-3 s so the stepper moves as the agent writes `docs/workflow.json`.
+**Run agent** spawns the command in `DPH_AGENT_CMD` (required — set it to your agent CLI; the prompt is
+appended as its last argument) with `use dph — <repo>: <request>` in the repo (log at
+`/tmp/dph-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes
+`docs/workflow.json`.
 
 Type your request in the **Request** box — *Copy prompt* copies `use dph — <repo>: <your request>` to
 paste in the agent chat. Then pick a repo, see the 5-step stepper with the current step lit, the gap and its

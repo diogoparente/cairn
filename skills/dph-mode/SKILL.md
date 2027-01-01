@@ -12,15 +12,14 @@ reminder: Starting a task in a repo, or a change that touches data, UI, auth or 
 
 dph (Diogo Parente's harness) is a small, **runtime-agnostic** harness for any codebase: **four principles
 — scalability, UX, security, verification — around a five-step loop.** Any agent that reads `SKILL.md`
-files can use it (Claude Code, Codex, omp, Hermes, …); nothing here assumes a particular runtime, language
-or framework.
+files can use it; nothing here assumes a particular agent program, language or framework.
 
 Repo: `diogoparente/dph` — this mode + `skills/principle-*` (the four principles), `templates/` (repo
 brief, PRD, ledger, `workflow.json`), `scripts/observe.sh`, `ui/` (optional dashboard).
 
 ## Non-negotiables
 
-- **Frame first.** Read the repo's brief (`AGENTS.md` / `CLAUDE.md`), `docs/prd/`, `docs/upgrades.md`;
+- **Frame first.** Read the repo's brief (`AGENTS.md` or its equivalent), `docs/prd/`, `docs/upgrades.md`;
   state the gap and its evidence in three lines. The gap has to have a number attached.
 - **PRD before code.** `docs/prd/<slug>.md`: scope, non-goals, observable acceptance criteria, a metric,
   and the **principles the change touches**.

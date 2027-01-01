@@ -22,7 +22,7 @@ by the UI. Template: `templates/docs/workflow.json`.
 | GET | `/api/repos` | — | `[{name, state}]` for every git repo under the root |
 | GET | `/api/repo?repo=<name>` | — | `{repo, state, ledger, prds, run}` — `ledger` is raw `docs/upgrades.md`, `prds` newest-first, `run` is null or `{pid, started, log}` |
 | POST | `/api/state` | `{repo, patch}` | merges the whitelisted keys (cycle, slug, gap, evidence, step, branch, gates) and stamps `updated` |
-| POST | `/api/run` | `{repo, prompt}` | spawns the runtime in `DPH_AGENT_CMD` (default `hermes -z`) with `use dph — <repo>: <prompt>` and cwd = the repo, detached, stdout+stderr → `/tmp/dph-run-<repo>.log`; 409 while a run is alive |
+| POST | `/api/run` | `{repo, prompt}` | spawns the command in `DPH_AGENT_CMD` (required; the prompt is its last argument) with `use dph — <repo>: <prompt>` and cwd = the repo, detached, stdout+stderr → `/tmp/dph-run-<repo>.log`; 409 while a run is alive |
 | GET | `/api/log?repo=<name>` | — | last 4 000 chars of the run log |
 
 `repo` is always validated against the scanned list before any path is built.
@@ -31,7 +31,7 @@ by the UI. Template: `templates/docs/workflow.json`.
 
 1. `WORKFLOW_ROOT=/tmp/wf-demo WORKFLOW_PORT=4399 PATH=/tmp/fakebin:$PATH bun ~/projects/dph/ui/server.ts`
 2. `/tmp/wf-demo/demo/.git/` (a directory is enough) plus `docs/workflow.json`, `docs/upgrades.md`, `docs/prd/`.
-3. `/tmp/fakebin/<agent>` → `#!/bin/sh` + `echo "fake-agent: $@"`, `chmod +x` — `<agent>` is the first word of `DPH_AGENT_CMD` (default `hermes`).
+3. `/tmp/fakebin/<agent>` → `#!/bin/sh` + `echo "fake-agent: $@"`, `chmod +x` — `<agent>` is the first word of `DPH_AGENT_CMD`.
 4. `curl -X POST -H 'content-type: application/json' -d '{"repo":"demo","prompt":"x"}' localhost:4399/api/run`
    then `curl localhost:4399/api/log?repo=demo` → proves the spawn and log path with no model call.
 
