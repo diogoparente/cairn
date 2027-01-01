@@ -112,9 +112,9 @@
 
 <main>
   <section class="card promptbar">
-    <input id="prompt" placeholder="O que queres fazer? — o teu pedido; gera o prompt para o Hermes">
-    <button id="copy-prompt">Copiar prompt</button>
-    <button id="run-hermes">Correr no Hermes</button>
+    <input id="prompt" placeholder="What do you want to do? — your request; builds the prompt for Hermes">
+    <button id="copy-prompt">Copy prompt</button>
+    <button id="run-hermes">Run in Hermes</button>
     <span class="toast" id="toast"></span>
   </section>
 
@@ -123,7 +123,7 @@
   <section class="cols">
     <div class="card">
       <label class="field"><span>Gap (what is missing)</span>
-        <input type="text" id="gap" placeholder="o problema que este ciclo fecha (o agente preenche no Frame) — e.g. checkout drop-off: 60% leave at the address step">
+        <input type="text" id="gap" placeholder="the gap this cycle closes (the agent fills it in Frame) — e.g. checkout drop-off: 60% leave at the address step">
       </label>
       <label class="field"><span>Evidence (the number)</span>
         <textarea id="evidence" placeholder="e.g. 1 240 sessions → 496 completed · funnel 40%"></textarea>
@@ -149,8 +149,8 @@
       <div class="big" id="cycle">–</div>
       <div class="k" style="margin-top: 10px">Artifacts</div>
       <div class="chips" id="prds"></div>
-      <button class="act" id="new-cycle">Novo ciclo</button>
-      <button class="ghost" id="reload">Recarregar</button>
+      <button class="act" id="new-cycle">New cycle</button>
+      <button class="ghost" id="reload">Reload</button>
       <div class="muted" id="updated" style="font-size: 12px; margin-top: 10px"></div>
     </aside>
   </section>
@@ -222,7 +222,7 @@ function render() {
   for (const k of ["typecheck", "lint", "test", "build"]) $("g-" + k).value = (st.gates || {})[k] ?? "";
   $("cycle").textContent = st.cycle ?? "–";
   $("updated").textContent = st.updated ? "updated " + st.updated.slice(0, 16).replace("T", " ") : "";
-  if (detail.run) $("updated").textContent = "a correr · desde " + detail.run.started.slice(11, 16);
+  if (detail.run) $("updated").textContent = "running · since " + detail.run.started.slice(11, 16);
 
   const prds = detail.prds || [];
   $("prds").innerHTML = prds.length
@@ -231,7 +231,7 @@ function render() {
 
   const led = parseLedger(detail.ledger || "");
   if (!led) {
-    $("ledger").innerHTML = `<div class="empty">Sem ledger ainda — cria <code>docs/upgrades.md</code> a partir de templates/docs/upgrades.md.</div>`;
+    $("ledger").innerHTML = `<div class="empty">No ledger yet — create <code>docs/upgrades.md</code> from templates/docs/upgrades.md.</div>`;
   } else {
     $("ledger").innerHTML =
       `<table><thead><tr>${led.header.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
@@ -253,7 +253,7 @@ async function boot() {
   $("repo").innerHTML = list.map((r) => `<option value="${esc(r.name)}">${esc(r.name)}${r.state ? " · " + esc(r.state.slug || "cycle " + r.state.cycle) : ""}</option>`).join("");
   const want = localStorage.getItem("workflow.repo");
   const pick = (want && list.some((r) => r.name === want)) ? want : (list.find((r) => r.state) || list[0])?.name;
-  if (!pick) { $("stepper").innerHTML = `<div class="empty">Nenhum repo em ${"~/projects"}</div>`; return; }
+  if (!pick) { $("stepper").innerHTML = `<div class="empty">No repos in ${"~/projects"}</div>`; return; }
   await loadRepo(pick);
 
   $("repo").onchange = () => loadRepo($("repo").value);
@@ -269,7 +269,7 @@ async function boot() {
     if (!p) return;
     const text = `use dph — ${detail.repo}: ${p}`;
     try { await navigator.clipboard.writeText(text); } catch (e) {}
-    $("toast").textContent = "copiado ✓ cola no chat do Hermes";
+    $("toast").textContent = "copied ✓ paste into the Hermes chat";
     setTimeout(() => { $("toast").textContent = ""; }, 2500);
   };
   $("copy-prompt").onclick = doCopy;
@@ -289,13 +289,13 @@ async function boot() {
 
   $("run-hermes").onclick = async () => {
     const p = $("prompt").value.trim();
-    if (!p) { $("toast").textContent = "escreve o pedido primeiro"; return; }
+    if (!p) { $("toast").textContent = "type the request first"; return; }
     const r = await fetch("/api/run", {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ repo: detail.repo, prompt: p }),
     });
     const out = await r.json();
-    $("toast").textContent = out.ok ? "a correr…" : (out.error === "already running" ? "já está a correr" : (out.error || "erro"));
+    $("toast").textContent = out.ok ? "running…" : (out.error === "already running" ? "already running" : (out.error || "error"));
     poll();
   };
 }

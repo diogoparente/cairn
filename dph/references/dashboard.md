@@ -37,8 +37,8 @@ by the UI. Template: `templates/docs/workflow.json`.
 
 ## Behaviour the page already has
 
-- Stepper click → `POST /api/state {step}`; fields save on `change`; **Novo ciclo** bumps `cycle`, clears
+- Stepper click → `POST /api/state {step}`; fields save on `change`; **New cycle** bumps `cycle`, clears
   the rest, sets `step: 0`.
 - Polls `/api/repo` every 3 s and re-renders unless an input/textarea has focus.
-- Pedido box: **Copiar prompt** copies `use dph — <repo>: <request>`; **Correr no Hermes** POSTs `/api/run`.
+- Request box: **Copy prompt** copies `use dph — <repo>: <request>`; **Run in Hermes** POSTs `/api/run`.
 - Ledger table parsed from the markdown table in `docs/upgrades.md` (header + rows after the `---` line).

@@ -22,6 +22,8 @@ It is deliberately similar to a pstack/poteto-mode-style mode, only leaner: one 
 four pillars. The deep frameworks (clean-architecture, TDD, jobs-to-be-done, …) stay in the global skill
 library and are called by name when a step is stuck — never copied here.
 
+Language: everything in this repo — docs, UI copy, commit messages — is written in English.
+
 ## The workflow
 
 ```
@@ -79,14 +81,14 @@ scripts/observe.sh <repo>
 bun ui/server.ts        # http://localhost:4321
 ```
 
-**Correr no Hermes** spawns `hermes -z "use dph — <repo>: <request>"` in the repo (log at
+**Run in Hermes** spawns `hermes -z "use dph — <repo>: <request>"` in the repo (log at
 `/tmp/dph-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes
 `docs/workflow.json`.
 
-Type your request in the **Pedido** box — *Copiar prompt* copies `use dph — <repo>: <your request>` to
+Type your request in the **Request** box — *Copy prompt* copies `use dph — <repo>: <your request>` to
 paste in the Hermes chat. Then pick a repo, see the 5-step stepper with the current step lit, the gap and its
 evidence, branch, the four gate chips, the PRD chips and the ledger table. Click a step to move the cycle;
-edit any field and it saves itself to `docs/workflow.json`; **Novo ciclo** bumps the cycle and clears the
+edit any field and it saves itself to `docs/workflow.json`; **New cycle** bumps the cycle and clears the
 fields. It scans `$WORKFLOW_ROOT` (default `~/projects`) for git repos.
 
 ## History

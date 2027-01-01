@@ -74,8 +74,8 @@ process when the owner wants to watch. Editing `ui/index.html` or `ui/server.ts`
 the old code — kill it (`lsof -nP -iTCP:4321 -sTCP:LISTEN -t | xargs kill`) and start it again. API, state
 schema and the fake-`hermes` test recipe: `references/dashboard.md`.
 
-The **Pedido** box is where the owner types the request (not the gap): *Copiar prompt* copies
-`use dph — <repo>: <request>` for the chat; **Correr no Hermes** POSTs `/api/run`, and the server spawns
+The **Request** box is where the owner types the request (not the gap): *Copy prompt* copies
+`use dph — <repo>: <request>` for the chat; **Run in Hermes** POSTs `/api/run`, and the server spawns
 `hermes -z "use dph — <repo>: <request>"` with cwd = the repo (log `/tmp/dph-run-<repo>.log`, tail
 via `/api/log?repo=`), one run per repo at a time (409 otherwise). The page polls `/api/repo` every 3 s so the
 stepper moves as the agent writes `docs/workflow.json`.
