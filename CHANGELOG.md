@@ -3,6 +3,10 @@
 Notable changes to cairn. Versions follow semver: every release is a git tag `vX.Y.Z`, a GitHub release, and
 the installed plugin updated in every profile (`scripts/release.sh`). Versioning starts at v0.0.1.
 
+## v0.2.1 — 2027-01-01
+
+- story review is step 4b of the loop — no --story flag; cairn-story is a step skill, not a mode
+
 ## v0.2.0 — 2027-01-01
 
 - story principle + story review (step 4b): a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back (max 3 rounds); cairn-mode gains step 4b
