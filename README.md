@@ -100,6 +100,20 @@ evidence, branch, the four gate chips, the PRD chips and the ledger table. Click
 edit any field and it saves itself to `docs/workflow.json`; **New cycle** bumps the cycle and clears the
 fields. It scans `$WORKFLOW_ROOT` (default `~/projects`) for git repos.
 
+## Releasing
+
+Versions live in `plugin.json` (currently 3.2.0). Every release is a git tag `vX.Y.Z`, a GitHub release,
+and the installed plugin updated in every Hermes profile:
+
+```bash
+scripts/release.sh 3.3.0 "one-line summary"
+```
+
+The script bumps `plugin.json`, prepends `CHANGELOG.md`, commits, tags, pushes main + tag, creates the
+GitHub release, then runs `hermes plugins update dph` for default and the other five profiles and prints
+the installed version per profile. To update by hand: `hermes plugins update dph`
+(and `hermes -p <profile> plugins update dph` for each profile).
+
 ## History
 
 - **v1** copied 69 skills into the repo (bloated).
