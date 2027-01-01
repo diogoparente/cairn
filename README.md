@@ -1,7 +1,8 @@
 # cairn
 
 **cairn** — a stack of stones that marks the trail. A small, runtime-agnostic skill plugin: one **mode** and four **principles** —
-scalability, UX, security, verification — around a five-step loop, plus an interactive mode. Six skills, not a framework library.
+scalability, UX, security, verification, story — around a five-step loop, plus an interactive mode and a
+story-review gate. Eight skills, not a framework library.
 
 ```
 cairn-mode ──►  principle-scalability
@@ -13,9 +14,10 @@ cairn-mode ──►  principle-scalability
 The mode (`skills/core/cairn-mode/SKILL.md`) holds the loop and the rules; each principle loads only when the
 change touches it.
 
-`skills/` is organised in two levels — `core/` (the modes) and `principles/` (the four principles) — with
+`skills/` is organised in two levels — `core/` (the modes and the story gate) and `principles/` (the five
+principles) — with
 flat symlinks at `skills/<name>` so Agent Plugins v1 discovery (which only reads one level) still finds all
-six. On Windows enable `git config core.symlinks true` before cloning.
+eight. On Windows enable `git config core.symlinks true` before cloning.
 
 ## The idea
 
@@ -28,6 +30,7 @@ decide whether a change holds in production and turns each into a principle with
 | **UX** | Is the user's path unbroken? | `skills/principles/principle-ux/SKILL.md` |
 | **Security** | Can auth, money or user data be broken? | `skills/principles/principle-security/SKILL.md` |
 | **Verification** | Prove it; don't claim it. | `skills/principles/principle-verification/SKILL.md` |
+| **Story** | Do the commits tell the story? | `skills/principles/principle-story/SKILL.md` |
 
 The design borrows the mode-plus-principles style of skill libraries, only leaner: one mode plus four
 principles, each resting on a handful of durable engineering principles (see *The principles behind it*
@@ -62,10 +65,12 @@ no secrets.
 | `plugin.json` | the Agent Plugins v1 manifest (portable plugin) |
 | `skills/core/cairn-mode/SKILL.md` | the mode (workflow + which principle to load) |
 | `skills/core/cairn-interactive/SKILL.md` | interactive mode — `cairn --interactive`: the loop steered by a grilling round |
+| `skills/core/cairn-story/SKILL.md` | story review — `cairn --story`: a fresh reader rebuilds the goal from the commits |
 | `skills/principles/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
 | `skills/principles/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
 | `skills/principles/principle-security/SKILL.md` | auth, money, user data, tenancy |
 | `skills/principles/principle-verification/SKILL.md` | gates, tests, oracle, evidence |
+| `skills/principles/principle-story/SKILL.md` | conventional commits, one concern each, each commit green |
 | `templates/repo-brief.md` | the repo brief template — commands, invariants, definition of done |
 | `templates/docs/prd.md` | the PRD template |
 | `templates/docs/upgrades.md` | the append-only cycle ledger |
@@ -110,6 +115,18 @@ before the PRD is written (and at any later fork) the agent asks the open decisi
 each with a recommended answer, looks every fact up itself, waits for the answers, and records them in
 `docs/prd/<slug>.md` under `## Decisions`. Use it for loose requests or real trade-offs; never in
 autonomous runs.
+
+## Story review (cairn --story)
+
+`cairn --story` — or *"use cairn in story mode"* — is the reconstruction gate, run after Verify and before
+Land & record. A **reader** with a fresh context gets only the commit series (no PRD, no prompt, no branch
+name, no ledger) and rebuilds the goal of the change in `docs/prd/<slug>.reconstruction.md` — Problem,
+Outcome, Scope, Out of scope, Acceptance, Principles touched, every claim citing a path or a test. A
+**judge** compares that reconstruction to the PRD on those six lines: `MATCH` only with zero
+discrepancies; otherwise a numbered discrepancy list goes back to an **implementer** to fix the commit
+series (split, reorder, reword, add the missing evidence). Cap: 3 rounds, then a human decides.
+
+It certifies that the change can be read; it never replaces the gates or the principles.
 
 ## Releasing
 

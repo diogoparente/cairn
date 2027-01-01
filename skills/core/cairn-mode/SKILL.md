@@ -1,6 +1,6 @@
 ---
 name: cairn-mode
-description: "Use for /cairn-mode: the harness — four principles, five steps, runtime-agnostic."
+description: "Use for /cairn-mode: the harness — five principles, five steps, runtime-agnostic."
 disable-model-invocation: true
 mode: true
 icon: compass
@@ -10,12 +10,13 @@ reminder: Starting a task in a repo, or a change that touches data, UI, auth or 
 
 # cairn mode
 
-cairn — a stack of stones that marks the trail — is a small, **runtime-agnostic** harness for any codebase: **four principles
-— scalability, UX, security, verification — around a five-step loop.** Any agent that reads `SKILL.md`
+cairn — a stack of stones that marks the trail — is a small, **runtime-agnostic** harness for any codebase: **five principles
+— scalability, UX, security, verification, story — around a five-step loop.** Any agent that reads `SKILL.md`
 files can use it; nothing here assumes a particular agent program, language or framework.
 
-Repo: `diogoparente/cairn` — this mode + `skills/principles/principle-*` (the four principles), `templates/` (repo
-brief, PRD, ledger, `workflow.json`), `scripts/observe.sh`, `ui/` (optional dashboard).
+Repo: `diogoparente/cairn` — the two modes (`cairn-mode`, `cairn-interactive`), the story gate
+(`cairn-story`) + `skills/principles/principle-*` (the five principles), `templates/` (repo brief, PRD,
+ledger, `workflow.json`), `scripts/observe.sh`, `ui/` (optional dashboard).
 
 ## Non-negotiables
 
@@ -45,6 +46,8 @@ you apply it; name it in the spec — its checklist decides "done".
   the change touches auth, sessions, money, user data, uploads, tenancy, webhooks or dependencies.
 - **Verification** — `principle-verification`. Prove it; don't claim it. Applies before claiming anything
   is done.
+- **Story** — `principle-story`. The commits tell the story: one concern per commit, each green, ordered
+  like an argument. Applies whenever you commit.
 
 ## The loop
 
@@ -54,6 +57,7 @@ you apply it; name it in the spec — its checklist decides "done".
 | 2 | **Spec** — write the PRD, naming the principles touched | `docs/prd/<slug>.md` | criteria observable · metric named |
 | 3 | **Build** — branch, smallest complete change, tests first | branch + commits | all repo gates green |
 | 4 | **Verify** — gates yourself, criteria in the app, principles' checklists | evidence | every criterion checked |
+| 4b | **Story review** — `cairn-story` (`cairn --story`): a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back | `docs/prd/<slug>.reconstruction.md` | `MATCH`, or 3 rounds and a human |
 | 5 | **Land & record** — commit `type(scope): …`, PR/merge, deploy, measure | `docs/upgrades.md` row | the ledger row exists |
 
 After step 5, go back to step 1 and pick the next-highest gap:
