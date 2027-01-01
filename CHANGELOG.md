@@ -3,6 +3,10 @@
 Notable changes to dph. Versions follow semver: every release is a git tag `vX.Y.Z`, a GitHub release, and
 the installed Hermes plugin updated in every profile (`scripts/release.sh`).
 
+## v3.3.0 — 2027-01-01
+
+- release tooling: CHANGELOG, scripts/release.sh, README releasing section
+
 ## v3.2.0 — 2027-01-01
 
 - pstack-style plugin: `plugin.json` (Agent Plugins v1) + `skills/dph-mode` + `skills/principle-*`.
