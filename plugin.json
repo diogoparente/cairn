@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dph",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "dph — Diogo Parente's harness: a runtime-agnostic mode (dph-mode) plus an interactive mode (dph-interactive) and four principles — scalability, UX, security, verification — around a five-step loop.",
   "author": {
     "name": "Diogo Parente"
