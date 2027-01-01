@@ -3,6 +3,10 @@
 Notable changes to cairn. Versions follow semver: every release is a git tag `vX.Y.Z`, a GitHub release, and
 the installed plugin updated in every profile (`scripts/release.sh`). Versioning starts at v0.0.1.
 
+## v0.2.0 — 2027-01-01
+
+- story principle + cairn --story: a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back (max 3 rounds); cairn-mode gains step 4b
+
 ## v0.1.0 — 2027-01-01
 
 - renamed dph -> cairn: skills cairn-mode, cairn-interactive; CAIRN_AGENT_CMD; repo diogoparente/cairn
