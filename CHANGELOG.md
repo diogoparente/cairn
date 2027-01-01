@@ -3,6 +3,10 @@
 Notable changes to dph. Versions follow semver: every release is a git tag `vX.Y.Z`, a GitHub release, and
 the installed Hermes plugin updated in every profile (`scripts/release.sh`).
 
+## v3.4.1 — 2027-01-01
+
+- skills name no agent runtime; DPH_AGENT_CMD required
+
 ## v3.4.0 — 2027-01-01
 
 - principles rebuilt on the pstack base; harness runtime-agnostic (no Hermes coupling)
