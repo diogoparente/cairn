@@ -114,11 +114,7 @@ the installed version per profile. To update by hand: `hermes plugins update dph
 
 ## History
 
-- **v1** copied 69 skills into the repo (bloated).
-- **v2** kept only the workflow (`harness` + `security-practices`).
-- **v3** renamed to dph; added four pillars (scalability, UX, security, verification).
-- **v3.2** (this one) becomes a small plugin: `dph-mode` + four `principle-*` skills under
-  `skills/`, with `plugin.json`. Five skills total.
+Versioning starts at **v0.0.1** — everything before it was exploratory. See `CHANGELOG.md`.
 
 ## Licence
 
