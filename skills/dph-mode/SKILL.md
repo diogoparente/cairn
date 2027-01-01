@@ -74,6 +74,14 @@ clipboard for any agent chat; **Run agent** POSTs `/api/run`, and the server spa
 `DPH_AGENT_CMD` (see `README.md`) with that prompt and cwd = the repo (log `/tmp/dph-run-<repo>.log`).
 One run per repo at a time.
 
+## Interactive mode
+
+Say **"use dph in interactive mode"** (`dph --interactive`) to have the human steer the flow: before the
+PRD is written — and at any later fork — ask the open decisions as numbered questions with a recommended
+answer, look every fact up yourself, and write the answers into `docs/prd/<slug>.md` under `## Decisions`.
+That is the `dph-interactive` skill. Use it for loose requests or real trade-offs; never for autonomous
+runs.
+
 ## When stuck
 
 If the runtime has deeper skills, load one and come back: smallest change · behaviour-driven tests ·

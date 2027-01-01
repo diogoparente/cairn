@@ -26,6 +26,13 @@
 - [ ] <observable, checkable>
 - [ ] …
 
+## Decisions
+
+<Settled in the grilling round — one per line. Questions that were not asked live in the PRD as stated
+assumptions.>
+
+- <question> → <answer>
+
 ## Metric
 
 <Metric · baseline · target · window>

@@ -1,7 +1,7 @@
 # dph
 
 **dph** — Diogo Parente's harness. A small, runtime-agnostic skill plugin: one **mode** and four **principles** —
-scalability, UX, security, verification — around a five-step loop. Five skills, not a framework library.
+scalability, UX, security, verification — around a five-step loop, plus an interactive mode. Six skills, not a framework library.
 
 ```
 dph-mode  ──►  principle-scalability
@@ -57,6 +57,7 @@ no secrets.
 |---|---|
 | `plugin.json` | the Agent Plugins v1 manifest (portable plugin) |
 | `skills/dph-mode/SKILL.md` | the mode (workflow + which principle to load) |
+| `skills/dph-interactive/SKILL.md` | interactive mode — `dph --interactive`: the loop steered by a grilling round |
 | `skills/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
 | `skills/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
 | `skills/principle-security/SKILL.md` | auth, money, user data, tenancy |
@@ -70,7 +71,7 @@ no secrets.
 
 ## Using it
 
-**Any agent** — point it at `skills/` (`dph-mode` + the four
+**Any agent** — point it at `skills/` (`dph-mode`, `dph-interactive` + the four
 `principle-*` skills; plain `SKILL.md` files with no runtime-specific tools, paths or commands), then say
 *"use dph"* at the start of a task: it runs the five steps and loads the principle the change touches.
 
@@ -97,6 +98,14 @@ paste in the agent chat. Then pick a repo, see the 5-step stepper with the curre
 evidence, branch, the four gate chips, the PRD chips and the ledger table. Click a step to move the cycle;
 edit any field and it saves itself to `docs/workflow.json`; **New cycle** bumps the cycle and clears the
 fields. It scans `$WORKFLOW_ROOT` (default `~/projects`) for git repos.
+
+## Interactive mode
+
+`dph --interactive` — or say *"use dph in interactive mode"* — runs the same loop with the human steering:
+before the PRD is written (and at any later fork) the agent asks the open decisions as numbered questions,
+each with a recommended answer, looks every fact up itself, waits for the answers, and records them in
+`docs/prd/<slug>.md` under `## Decisions`. Use it for loose requests or real trade-offs; never in
+autonomous runs.
 
 ## Releasing
 
