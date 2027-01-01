@@ -55,20 +55,7 @@ if command -v gh >/dev/null 2>&1; then
     --notes "${NOTES:-cairn v$VERSION}" || echo "!! GitHub release not created (continuing)"
 fi
 
-for p in "${PROFILES[@]}"; do
-  if [ "$p" = default ]; then
-    hermes plugins update cairn --yes >/dev/null 2>&1 || hermes plugins update cairn >/dev/null 2>&1 || true
-  else
-    hermes -p "$p" plugins update cairn --yes >/dev/null 2>&1 || hermes -p "$p" plugins update cairn >/dev/null 2>&1 || true
-  fi
-done
-
-echo "— installed versions:"
-for p in "${PROFILES[@]}"; do
-  if [ "$p" = default ]; then
-    v=$(hermes plugins show cairn 2>&1 | grep -o "cairn v[0-9.]*" | head -1)
-  else
-    v=$(hermes -p "$p" plugins show cairn 2>&1 | grep -o "cairn v[0-9.]*" | head -1)
-  fi
-  echo "  $p: $v"
-done
+# Skills are read straight from this repo's skills/ folder (profiles add it to skills.external_dirs),
+# so a release needs no reinstall step — just report what is on disk.
+echo "— skills in $PWD/skills:"
+find "$PWD/skills" -name SKILL.md | sort | sed "s|$PWD/||; s|/SKILL.md||" | while read -r s; do echo "  $s"; done

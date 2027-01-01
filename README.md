@@ -14,10 +14,8 @@ cairn-mode ──►  principle-scalability
 The mode (`skills/core/cairn-mode/SKILL.md`) holds the loop and the rules; each principle loads only when the
 change touches it.
 
-`skills/` is organised in two levels — `core/` (the modes and the story gate) and `principles/` (the five
-principles) — with
-flat symlinks at `skills/<name>` so Agent Plugins v1 discovery (which only reads one level) still finds all
-eight. On Windows enable `git config core.symlinks true` before cloning.
+`skills/` holds two folders: `core/` (the mode, the interactive mode and the story gate) and `principles/`
+(the five principles). Nothing is duplicated: each skill lives in exactly one place.
 
 ## The idea
 
@@ -80,11 +78,13 @@ no secrets.
 
 ## Using it
 
-**Any agent** — point it at `skills/` (`cairn-mode`, `cairn-interactive` + the four
-`principle-*` skills; plain `SKILL.md` files with no runtime-specific tools, paths or commands), then say
-*"use cairn"* at the start of a task: it runs the five steps and loads the principle the change touches.
+**Any agent** — point it at `skills/` (plain `SKILL.md` files, no runtime-specific tools, paths or
+commands), then say *"use cairn"* at the start of a task: it runs the five steps and loads the principle
+the change touches.
 
-**Hermes** — `hermes plugins install diogoparente/cairn`, then `hermes plugins enable cairn`.
+**Hermes** — add the repo's `skills/` folder to `skills.external_dirs` in the profile's `config.yaml`.
+Hermes's skill scan is recursive, so it picks up `core/` and `principles/` as they are (the Hermes plugin
+loader only reads one level, so the plugin manifest is metadata, not the install path).
 
 **In a repo** (once):
 
@@ -138,9 +138,8 @@ scripts/release.sh 3.3.0 "one-line summary"
 ```
 
 The script bumps `plugin.json`, prepends `CHANGELOG.md`, commits, tags, pushes main + tag, creates the
-GitHub release, then runs `hermes plugins update cairn` for default and the other five profiles and prints
-the installed version per profile. To update by hand: `hermes plugins update cairn`
-(and `hermes -p <profile> plugins update cairn` for each profile).
+GitHub release. The skills live in the repo and profiles read them through `skills.external_dirs`, so there
+is no reinstall step.
 
 ## History
 
