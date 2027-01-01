@@ -10,18 +10,18 @@ The security principle of dph. It applies to any codebase, any language, any run
 that touches auth, sessions, money, user data, uploads, tenancy, webhooks or dependencies, and before a
 launch. For changes that cross no trust boundary, say so and skip it.
 
-## The base (pstack principles)
+## The principles behind it
 
-- **principle-boundary-discipline** — validate, narrow types and handle errors exactly where data crosses
+- **Discipline at the boundary** — validate, narrow types and handle errors exactly where data crosses
   a system boundary; inside, trust the types. Transport and framework types stay out of the public surface.
-- **principle-type-system-discipline** — external data (JSON, RPC, CLI args, config, env, database rows)
+- **Types for what crosses the boundary** — external data (JSON, RPC, CLI args, config, env, database rows)
   is untyped until a parse function at the boundary returns the typed model; brand semantic primitives
   (ids, amounts, tokens) so they cannot be swapped.
-- **principle-attack-the-premise** — when guards that share one premise keep being bypassed, test the
+- **Attack the premise** — when guards that share one premise keep being bypassed, test the
   premise instead of adding another guard.
-- **principle-encode-lessons-in-structure** — every finding that repeats becomes a check (a test, a lint
+- **Encode lessons in structure** — every finding that repeats becomes a check (a test, a lint
   rule, a typed wrapper), not a reminder.
-- **principle-fix-root-causes** — reproduce first, then fix the first state that was wrong.
+- **Fix root causes** — reproduce first, then fix the first state that was wrong.
 
 ## The checks
 

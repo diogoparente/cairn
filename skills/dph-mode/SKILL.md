@@ -34,8 +34,8 @@ brief, PRD, ledger, `workflow.json`), `scripts/observe.sh`, `ui/` (optional dash
 
 ## Principles
 
-Each principle is built on a base of pstack principles and ends in a checklist. Read a principle skill in
-full before you apply it; name it in the spec — its checklist decides "done".
+Each principle states the ideas behind it and ends in a checklist. Read a principle skill in full before
+you apply it; name it in the spec — its checklist decides "done".
 
 - **Scalability** — `principle-scalability`. Data, queries, queues, limits: does it hold at 100×? Applies
   when the change touches a schema, a query, a list, a job, a cache, a rate limit or a migration.

@@ -9,21 +9,21 @@ disable-model-invocation: true
 The scalability principle of dph. It applies to any codebase, any language, any runtime — on any change
 that touches a schema, a query, a list, a job, a cache, a rate limit or a migration.
 
-## The base (pstack principles)
+## The principles behind it
 
-- **principle-foundational-thinking** — get the data shape right first; trace every access pattern and
+- **Get the data shape right** — get the data shape right first; trace every access pattern and
   pick structures that match the dominant paths.
-- **principle-model-the-domain** — encode the domain in data (state machine, typed model, keyed map)
+- **Model the domain in data** — encode the domain in data (state machine, typed model, keyed map)
   instead of scattering branches; make invalid states unrepresentable.
-- **principle-boundary-discipline** — parse raw input into domain types at the boundary; business logic
+- **Parse at the boundary** — parse raw input into domain types at the boundary; business logic
   stays pure.
-- **principle-explain-the-number** — write the capacity number down before you trust a performance claim;
+- **Explain the number** — write the capacity number down before you trust a performance claim;
   name the resource or code path that bounds it.
-- **principle-make-operations-idempotent** — every state-changing operation converges however many times
+- **Make operations idempotent** — every state-changing operation converges however many times
   it runs and wherever the previous run stopped.
-- **principle-separate-before-serializing-shared-state** — when actors share a write target, ask first
+- **Separate before serialising shared state** — when actors share a write target, ask first
   whether they need a shared object at all.
-- **principle-type-system-discipline** — brand semantic primitives; external data is untyped until parsed.
+- **Brand your primitives** — brand semantic primitives; external data is untyped until parsed.
 
 ## The checks
 

@@ -9,7 +9,7 @@ the installed Hermes plugin updated in every profile (`scripts/release.sh`).
 
 ## v3.4.0 — 2027-01-01
 
-- principles rebuilt on the pstack base; harness runtime-agnostic (no Hermes coupling)
+- principles rebuilt on a short base of durable engineering principles; harness runtime-agnostic.
 
 ## v3.3.0 — 2027-01-01
 
@@ -17,7 +17,7 @@ the installed Hermes plugin updated in every profile (`scripts/release.sh`).
 
 ## v3.2.0 — 2027-01-01
 
-- pstack-style plugin: `plugin.json` (Agent Plugins v1) + `skills/dph-mode` + `skills/principle-*`.
+- plugin layout: `plugin.json` (Agent Plugins v1) + `skills/dph-mode` + `skills/principle-*`.
 - `dph-mode` is the mode (loop, rules, which principle to load); `principle-scalability`, `principle-ux`,
   `principle-security`, `principle-verification` are the four principles.
 - Installed as a Hermes plugin (`hermes plugins install diogoparente/dph`), enabled on every profile;

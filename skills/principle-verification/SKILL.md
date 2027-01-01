@@ -8,19 +8,19 @@ disable-model-invocation: true
 
 The verification principle of dph. It applies to any codebase, any language, any runtime.
 
-## The base (pstack principles)
+## The principles behind it
 
-- **principle-prove-it-works** — verify the real artifact: run it, read the actual value, inspect the diff.
+- **Prove it works** — verify the real artifact: run it, read the actual value, inspect the diff.
   Proxies (mtimes, self-reports, cached output, "it compiles") don't count. Run the final check bare and
   last and cite its own exit code.
-- **principle-test-behavior-not-implementation** — a test is a claim about what callers can observe: break
+- **Test behaviour, not implementation** — a test is a claim about what callers can observe: break
   the behaviour and it must fail; change the internals and it must still pass.
-- **principle-sequence-verifiable-units** — order work as small units that each end in a checkable green
+- **Verifiable units** — order work as small units that each end in a checkable green
   state; don't advance until it is green.
-- **principle-encode-lessons-in-structure** — a correction that repeats becomes a check (a test, a lint
+- **Encode lessons in structure** — a correction that repeats becomes a check (a test, a lint
   rule, an invariant), not another reminder.
-- **principle-fix-root-causes** — reproduce first, then fix the first state that was wrong.
-- **principle-explain-the-number** — a number carries its run count, spread and limiter.
+- **Fix root causes** — reproduce first, then fix the first state that was wrong.
+- **Explain the number** — a number carries its run count, spread and limiter.
 
 ## The gate
 

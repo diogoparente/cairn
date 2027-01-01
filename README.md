@@ -1,6 +1,6 @@
 # dph
 
-**dph** — Diogo Parente's harness. A small pstack-style plugin: one **mode** and four **principles** —
+**dph** — Diogo Parente's harness. A small, runtime-agnostic skill plugin: one **mode** and four **principles** —
 scalability, UX, security, verification — around a five-step loop. Five skills, not a framework library.
 
 ```
@@ -25,9 +25,9 @@ decide whether a change holds in production and turns each into a principle with
 | **Security** | Can auth, money or user data be broken? | `skills/principle-security/SKILL.md` |
 | **Verification** | Prove it; don't claim it. | `skills/principle-verification/SKILL.md` |
 
-It is deliberately similar to pstack (poteto-mode + principles), only leaner: one mode plus four
-principles, each built on a base of pstack principles (see *The base* in each skill and `NOTICE.md`).
-Runtime-agnostic: nothing in `skills/` assumes an agent program, a language or a framework.
+The design borrows the mode-plus-principles style of skill libraries, only leaner: one mode plus four
+principles, each resting on a handful of durable engineering principles (see *The principles behind it*
+in each skill). Runtime-agnostic: nothing in `skills/` assumes an agent program, a language or a framework.
 Deep framework skills stay elsewhere and are called by name only when a step is stuck — never copied here.
 
 Language: everything in this repo — docs, UI copy, commit messages — is written in English.
@@ -117,7 +117,7 @@ the installed version per profile. To update by hand: `hermes plugins update dph
 - **v1** copied 69 skills into the repo (bloated).
 - **v2** kept only the workflow (`harness` + `security-practices`).
 - **v3** renamed to dph; added four pillars (scalability, UX, security, verification).
-- **v3.2** (this one) becomes a small pstack-style plugin: `dph-mode` + four `principle-*` skills under
+- **v3.2** (this one) becomes a small plugin: `dph-mode` + four `principle-*` skills under
   `skills/`, with `plugin.json`. Five skills total.
 
 ## Licence

@@ -10,17 +10,17 @@ The UX principle of dph. It applies to any codebase, any language, any runtime �
 form, copy or command a user touches. "User" means whoever consumes the work: the end user of a UI, the
 colleague who imports the library, the next engineer who reads the code.
 
-## The base (pstack principles)
+## The principles behind it
 
-- **principle-experience-first** — when implementation convenience conflicts with user delight, choose
+- **Experience first** — when implementation convenience conflicts with user delight, choose
   delight. Every control must be justified; ship less, ship better; get the details right (states,
   spacing, feedback, transitions).
-- **principle-exhaust-the-design-space** — for a novel surface, prototype two or three options and
+- **Exhaust the design space** — for a novel surface, prototype two or three options and
   compare; when the constraints allow only one, say so and skip it.
-- **principle-minimize-reader-load** — the work a reader must do to understand the thing, on both axes:
+- **Minimise reader load** — the work a reader must do to understand the thing, on both axes:
   layers to trace and state to hold in their head.
-- **principle-attack-the-premise** — when fixes sharing one premise keep failing, test the premise.
-- **principle-laziness-protocol** — the smallest change that solves the problem; consolidate decisions
+- **Attack the premise** — when fixes sharing one premise keep failing, test the premise.
+- **The smallest change** — the smallest change that solves the problem; consolidate decisions
   into one source of truth.
 
 ## The checks

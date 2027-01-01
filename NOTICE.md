@@ -17,18 +17,3 @@ v1 also carried 66 third-party skills copied in: 53 from `wondelai/skills` (comm
 library (MIT — Hermes Agent; parts adapted from obra/superpowers and gsd-build). They were removed from
 v2's tree because the same skills stay installed in the global skill library; see the tag for the copies.
 
-## pstack (base for the four principles)
-
-The four `skills/principle-*` skills are built on the pstack principles (https://github.com/iap/pstack,
-MIT, © Lauren Tan (@poteto) + Iko (@iap)). They are restated and combined for dph's four pillars:
-
-- `principle-scalability` ← principle-foundational-thinking, principle-model-the-domain,
-  principle-boundary-discipline, principle-explain-the-number, principle-make-operations-idempotent,
-  principle-separate-before-serializing-shared-state, principle-type-system-discipline
-- `principle-ux` ← principle-experience-first, principle-exhaust-the-design-space,
-  principle-minimize-reader-load, principle-attack-the-premise, principle-laziness-protocol
-- `principle-security` ← principle-boundary-discipline, principle-type-system-discipline,
-  principle-attack-the-premise, principle-encode-lessons-in-structure, principle-fix-root-causes
-- `principle-verification` ← principle-prove-it-works, principle-test-behavior-not-implementation,
-  principle-sequence-verifiable-units, principle-encode-lessons-in-structure, principle-fix-root-causes,
-  principle-explain-the-number
