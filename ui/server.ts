@@ -1,4 +1,4 @@
-// ui/server.ts — the dph dashboard (Bun, zero deps).
+// ui/server.ts — the cairn dashboard (Bun, zero deps).
 // Usage: bun ui/server.ts      env: WORKFLOW_ROOT=~/projects  WORKFLOW_PORT=4321
 import { serve } from "bun";
 import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync, statSync, openSync } from "node:fs";
@@ -136,12 +136,12 @@ serve({
       if (!prompt) return Response.json({ ok: false, error: "no prompt" }, { status: 400 });
       const cur = runOf(repo);
       if (cur) return Response.json({ ok: false, error: "already running", run: cur }, { status: 409 });
-      const log = `/tmp/dph-run-${repo}.log`;
+      const log = `/tmp/cairn-run-${repo}.log`;
       const fd = openSync(log, "w");
-      const raw = (process.env.DPH_AGENT_CMD ?? "").trim();
-      if (!raw) return Response.json({ ok: false, error: "set DPH_AGENT_CMD" }, { status: 400 });
+      const raw = (process.env.CAIRN_AGENT_CMD ?? "").trim();
+      if (!raw) return Response.json({ ok: false, error: "set CAIRN_AGENT_CMD" }, { status: 400 });
       const agent = raw.split(/\s+/);
-      const child = spawn(agent[0], [...agent.slice(1), `use dph — ${repo}: ${prompt}`], {
+      const child = spawn(agent[0], [...agent.slice(1), `use cairn — ${repo}: ${prompt}`], {
         cwd: join(ROOT, repo),
         detached: true,
         stdio: ["ignore", fd, fd],
@@ -154,7 +154,7 @@ serve({
     if (url.pathname === "/api/log") {
       const repo = url.searchParams.get("repo") ?? "";
       if (!repos().includes(repo)) return new Response("unknown repo", { status: 404 });
-      const f = `/tmp/dph-run-${repo}.log`;
+      const f = `/tmp/cairn-run-${repo}.log`;
       return Response.json({ log: existsSync(f) ? readFileSync(f, "utf8").slice(-4000) : "" });
     }
     if (url.pathname === "/api/state" && req.method === "POST") {

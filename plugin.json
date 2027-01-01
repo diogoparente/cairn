@@ -1,17 +1,17 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "dph",
+  "name": "cairn",
   "version": "0.0.3",
-  "description": "dph — Diogo Parente's harness: a runtime-agnostic mode (dph-mode) plus an interactive mode (dph-interactive) and four principles — scalability, UX, security, verification — around a five-step loop.",
+  "description": "cairn — a stack of stones that marks the trail: a runtime-agnostic mode (cairn-mode) plus an interactive mode (cairn-interactive) and four principles — scalability, UX, security, verification — around a five-step loop.",
   "author": {
     "name": "Diogo Parente"
   },
-  "homepage": "https://github.com/diogoparente/dph",
-  "repository": "https://github.com/diogoparente/dph",
+  "homepage": "https://github.com/diogoparente/cairn",
+  "repository": "https://github.com/diogoparente/cairn",
   "license": "MIT",
   "keywords": [
-    "dph",
-    "dph-mode",
+    "cairn",
+    "cairn-mode",
     "harness",
     "principles",
     "scalability",

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Security — the gate
 
-The security principle of dph. It applies to any codebase, any language, any runtime — on any change
+The security principle of cairn. It applies to any codebase, any language, any runtime — on any change
 that touches auth, sessions, money, user data, uploads, tenancy, webhooks or dependencies, and before a
 launch. For changes that cross no trust boundary, say so and skip it.
 

@@ -1,22 +1,22 @@
 ---
-name: dph-interactive
-description: "Use for dph --interactive: the dph loop steered by a grilling round."
+name: cairn-interactive
+description: "Use for cairn --interactive: the cairn loop steered by a grilling round."
 disable-model-invocation: true
 mode: true
 icon: message-circle
 color: violet
-reminder: The user said "dph --interactive" or "use dph in interactive mode"? Run dph-interactive — grill first, then the normal dph loop.
+reminder: The user said "cairn --interactive" or "use cairn in interactive mode"? Run cairn-interactive — grill first, then the normal cairn loop.
 ---
 
-# dph — interactive mode
+# cairn — interactive mode
 
-`dph --interactive` — say **"use dph in interactive mode"** — is the normal dph loop with the human steering
+`cairn --interactive` — say **"use cairn in interactive mode"** — is the normal cairn loop with the human steering
 it: the agent asks instead of assuming, before the spec is written and at every fork after that.
 
 Use it when the request is loose, when there is a real fork left open (scope, acceptance criteria, a
 trade-off), or when the user asked to be grilled. Autonomous runs (cron, background agents) never use it.
 
-Everything in `dph-mode` still holds — PRD before code · gates sacred · verify independently · one change
+Everything in `cairn-mode` still holds — PRD before code · gates sacred · verify independently · one change
 per cycle · record in `docs/upgrades.md` · no secrets · say what was not verified.
 
 ## The grilling round

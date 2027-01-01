@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # UX — the user's path, checked
 
-The UX principle of dph. It applies to any codebase, any language, any runtime — on any screen, flow,
+The UX principle of cairn. It applies to any codebase, any language, any runtime — on any screen, flow,
 form, copy or command a user touches. "User" means whoever consumes the work: the end user of a UI, the
 colleague who imports the library, the next engineer who reads the code.
 

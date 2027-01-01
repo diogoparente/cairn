@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Scalability — make it hold at 100×
 
-The scalability principle of dph. It applies to any codebase, any language, any runtime — on any change
+The scalability principle of cairn. It applies to any codebase, any language, any runtime — on any change
 that touches a schema, a query, a list, a job, a cache, a rate limit or a migration.
 
 ## The principles behind it

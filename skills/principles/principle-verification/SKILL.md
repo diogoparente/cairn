@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Verification — prove it, don't claim it
 
-The verification principle of dph. It applies to any codebase, any language, any runtime.
+The verification principle of cairn. It applies to any codebase, any language, any runtime.
 
 ## The principles behind it
 

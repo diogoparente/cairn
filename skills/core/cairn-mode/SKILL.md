@@ -1,20 +1,20 @@
 ---
-name: dph-mode
-description: "Use for /dph-mode: the harness — four principles, five steps, runtime-agnostic."
+name: cairn-mode
+description: "Use for /cairn-mode: the harness — four principles, five steps, runtime-agnostic."
 disable-model-invocation: true
 mode: true
 icon: compass
 color: blue
-reminder: Starting a task in a repo, or a change that touches data, UI, auth or ships code? Apply dph-mode. Casual chat → don't.
+reminder: Starting a task in a repo, or a change that touches data, UI, auth or ships code? Apply cairn-mode. Casual chat → don't.
 ---
 
-# dph mode
+# cairn mode
 
-dph (Diogo Parente's harness) is a small, **runtime-agnostic** harness for any codebase: **four principles
+cairn — a stack of stones that marks the trail — is a small, **runtime-agnostic** harness for any codebase: **four principles
 — scalability, UX, security, verification — around a five-step loop.** Any agent that reads `SKILL.md`
 files can use it; nothing here assumes a particular agent program, language or framework.
 
-Repo: `diogoparente/dph` — this mode + `skills/principles/principle-*` (the four principles), `templates/` (repo
+Repo: `diogoparente/cairn` — this mode + `skills/principles/principle-*` (the four principles), `templates/` (repo
 brief, PRD, ledger, `workflow.json`), `scripts/observe.sh`, `ui/` (optional dashboard).
 
 ## Non-negotiables
@@ -69,17 +69,17 @@ Stop when the top 3 gaps are below the bar, two cycles in a row failed, or a hum
 `ui/server.ts` leaves the running server on the old code — restart it. API, state schema and the
 fake-agent test recipe: `references/dashboard.md`.
 
-The **Request** box builds the prompt `use dph — <repo>: <request>`: *Copy prompt* puts it on the
+The **Request** box builds the prompt `use cairn — <repo>: <request>`: *Copy prompt* puts it on the
 clipboard for any agent chat; **Run agent** POSTs `/api/run`, and the server spawns the runtime named by
-`DPH_AGENT_CMD` (see `README.md`) with that prompt and cwd = the repo (log `/tmp/dph-run-<repo>.log`).
+`CAIRN_AGENT_CMD` (see `README.md`) with that prompt and cwd = the repo (log `/tmp/cairn-run-<repo>.log`).
 One run per repo at a time.
 
 ## Interactive mode
 
-Say **"use dph in interactive mode"** (`dph --interactive`) to have the human steer the flow: before the
+Say **"use cairn in interactive mode"** (`cairn --interactive`) to have the human steer the flow: before the
 PRD is written — and at any later fork — ask the open decisions as numbered questions with a recommended
 answer, look every fact up yourself, and write the answers into `docs/prd/<slug>.md` under `## Decisions`.
-That is the `dph-interactive` skill. Use it for loose requests or real trade-offs; never for autonomous
+That is the `cairn-interactive` skill. Use it for loose requests or real trade-offs; never for autonomous
 runs.
 
 ## When stuck

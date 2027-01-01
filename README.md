@@ -1,16 +1,16 @@
-# dph
+# cairn
 
-**dph** — Diogo Parente's harness. A small, runtime-agnostic skill plugin: one **mode** and four **principles** —
+**cairn** — a stack of stones that marks the trail. A small, runtime-agnostic skill plugin: one **mode** and four **principles** —
 scalability, UX, security, verification — around a five-step loop, plus an interactive mode. Six skills, not a framework library.
 
 ```
-dph-mode  ──►  principle-scalability
-          ├──►  principle-ux
-          ├──►  principle-security
-          └──►  principle-verification
+cairn-mode ──►  principle-scalability
+           ├──►  principle-ux
+           ├──►  principle-security
+           └──►  principle-verification
 ```
 
-The mode (`skills/core/dph-mode/SKILL.md`) holds the loop and the rules; each principle loads only when the
+The mode (`skills/core/cairn-mode/SKILL.md`) holds the loop and the rules; each principle loads only when the
 change touches it.
 
 `skills/` is organised in two levels — `core/` (the modes) and `principles/` (the four principles) — with
@@ -19,7 +19,7 @@ six. On Windows enable `git config core.symlinks true` before cloning.
 
 ## The idea
 
-Model quality is table stakes; what decides the result is the harness around it. dph names the things that
+Model quality is table stakes; what decides the result is the harness around it. cairn names the things that
 decide whether a change holds in production and turns each into a principle with a checklist:
 
 | Principle | Question | Where |
@@ -60,8 +60,8 @@ no secrets.
 | File | What it is |
 |---|---|
 | `plugin.json` | the Agent Plugins v1 manifest (portable plugin) |
-| `skills/core/dph-mode/SKILL.md` | the mode (workflow + which principle to load) |
-| `skills/core/dph-interactive/SKILL.md` | interactive mode — `dph --interactive`: the loop steered by a grilling round |
+| `skills/core/cairn-mode/SKILL.md` | the mode (workflow + which principle to load) |
+| `skills/core/cairn-interactive/SKILL.md` | interactive mode — `cairn --interactive`: the loop steered by a grilling round |
 | `skills/principles/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
 | `skills/principles/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
 | `skills/principles/principle-security/SKILL.md` | auth, money, user data, tenancy |
@@ -75,11 +75,11 @@ no secrets.
 
 ## Using it
 
-**Any agent** — point it at `skills/` (`dph-mode`, `dph-interactive` + the four
+**Any agent** — point it at `skills/` (`cairn-mode`, `cairn-interactive` + the four
 `principle-*` skills; plain `SKILL.md` files with no runtime-specific tools, paths or commands), then say
-*"use dph"* at the start of a task: it runs the five steps and loads the principle the change touches.
+*"use cairn"* at the start of a task: it runs the five steps and loads the principle the change touches.
 
-**Hermes** — `hermes plugins install diogoparente/dph`, then `hermes plugins enable dph`.
+**Hermes** — `hermes plugins install diogoparente/cairn`, then `hermes plugins enable cairn`.
 
 **In a repo** (once):
 
@@ -92,12 +92,12 @@ then run `scripts/observe.sh <repo>` for the step-1 facts.
 bun ui/server.ts        # http://localhost:4321
 ```
 
-**Run agent** spawns the command in `DPH_AGENT_CMD` (required — set it to your agent CLI; the prompt is
-appended as its last argument) with `use dph — <repo>: <request>` in the repo (log at
-`/tmp/dph-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes
+**Run agent** spawns the command in `CAIRN_AGENT_CMD` (required — set it to your agent CLI; the prompt is
+appended as its last argument) with `use cairn — <repo>: <request>` in the repo (log at
+`/tmp/cairn-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes
 `docs/workflow.json`.
 
-Type your request in the **Request** box — *Copy prompt* copies `use dph — <repo>: <your request>` to
+Type your request in the **Request** box — *Copy prompt* copies `use cairn — <repo>: <your request>` to
 paste in the agent chat. Then pick a repo, see the 5-step stepper with the current step lit, the gap and its
 evidence, branch, the four gate chips, the PRD chips and the ledger table. Click a step to move the cycle;
 edit any field and it saves itself to `docs/workflow.json`; **New cycle** bumps the cycle and clears the
@@ -105,7 +105,7 @@ fields. It scans `$WORKFLOW_ROOT` (default `~/projects`) for git repos.
 
 ## Interactive mode
 
-`dph --interactive` — or say *"use dph in interactive mode"* — runs the same loop with the human steering:
+`cairn --interactive` — or say *"use cairn in interactive mode"* — runs the same loop with the human steering:
 before the PRD is written (and at any later fork) the agent asks the open decisions as numbered questions,
 each with a recommended answer, looks every fact up itself, waits for the answers, and records them in
 `docs/prd/<slug>.md` under `## Decisions`. Use it for loose requests or real trade-offs; never in
@@ -121,9 +121,9 @@ scripts/release.sh 3.3.0 "one-line summary"
 ```
 
 The script bumps `plugin.json`, prepends `CHANGELOG.md`, commits, tags, pushes main + tag, creates the
-GitHub release, then runs `hermes plugins update dph` for default and the other five profiles and prints
-the installed version per profile. To update by hand: `hermes plugins update dph`
-(and `hermes -p <profile> plugins update dph` for each profile).
+GitHub release, then runs `hermes plugins update cairn` for default and the other five profiles and prints
+the installed version per profile. To update by hand: `hermes plugins update cairn`
+(and `hermes -p <profile> plugins update cairn` for each profile).
 
 ## History
 
