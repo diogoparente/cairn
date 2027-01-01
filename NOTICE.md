@@ -5,7 +5,8 @@
 Everything here is original:
 
 - `skills/cairn-mode/SKILL.md` — the mode: the loop and the four principles
-- `skills/principle-scalability/SKILL.md`, `skills/principle-ux/SKILL.md`, `skills/principle-security/SKILL.md`, `skills/principle-verification/SKILL.md` — the principle checks
+- `skills/principles/principle-*/SKILL.md` — the principle checks (`principle-story` included)
+- `skills/core/cairn-story/SKILL.md` — the story-review gate
 - `templates/` — repo brief, PRD, upgrades ledger
 - `scripts/observe.sh` — step-1 facts helper
 - `ui/` — the dashboard (server.ts + index.html)
