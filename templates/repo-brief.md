@@ -31,11 +31,10 @@ rules; fix the cause or say plainly why it cannot be fixed now.
 1. Read `docs/prd/<slug>.md`; if it does not exist, write it first (problem, evidence, scope, out-of-scope,
    acceptance criteria, metric). A PRD over ~1 page is a plan to cut.
 2. Branch `feat/<slug>` or `fix/<slug>` from `main`.
-3. Coding is delegated to the `omp` CLI (see the `omp` skill): hand it the PRD and the gates; it must not
-   change the gates.
+3. If the code is delegated to another agent: hand it the PRD and the gates; it must not change the gates.
 4. Verify independently: re-read the diff, run every gate yourself, check each acceptance criterion on the
    running app.
-5. Commit messages in Portuguese: `tipo(âmbito): …`; one concern per commit.
+5. Commit messages `type(scope): …`; one concern per commit.
 6. Record the cycle in `docs/upgrades.md` when it came from a recursive-upgrade cycle.
 
 ## Definition of done

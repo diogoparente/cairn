@@ -2,60 +2,71 @@
 name: principle-security
 description: "Apply when a change touches auth, money, user data or tenancy: can it be broken?"
 disable-model-invocation: true
-version: 2.1.0
-author: Diogo Parente
-license: MIT
 ---
 
 # Security — the gate
 
-A dph principle. Apply it on any change that touches auth, sessions, money, user data, uploads, tenancy or
-dependencies — and before a launch.
+The security principle of dph. It applies to any codebase, any language, any runtime — on any change
+that touches auth, sessions, money, user data, uploads, tenancy, webhooks or dependencies, and before a
+launch. For changes that cross no trust boundary, say so and skip it.
 
-## The 12 checks
+## The base (pstack principles)
 
-1. **AuthZ on every query.** Every server action / route handler verifies the session and that the row
-   belongs to the user or tenant (RLS or an explicit `where user_id = …`). Never trust a client-supplied id.
-2. **Secrets.** Env only — not in git, not in `NEXT_PUBLIC_*`, not in logs. `.env*` gitignored. On a leak:
-   rotate, then record it.
-3. **Input validation at every boundary.** zod (or equivalent) on every body and query param — types are not
-   runtime checks.
-4. **SQL.** Parameterised (Drizzle) only; check any raw `` sql` `` for user input.
-5. **XSS.** No `dangerouslySetInnerHTML` on user input; sanitise rich text. React escapes by default.
-6. **Sessions / CSRF.** httpOnly · secure · sameSite cookies; session checked server-side on every request —
-   middleware alone is not enough.
-7. **Open redirects.** Never `redirect(searchParams.get('next'))` unvalidated — allow a known prefix only.
-8. **Rate limits and webhook signatures.** Login / OTP / reset / checkout / contact endpoints are limited;
-   every webhook verifies its signature.
-9. **Payments.** Amounts computed server-side from the DB plan, never from the client; idempotency on
+- **principle-boundary-discipline** — validate, narrow types and handle errors exactly where data crosses
+  a system boundary; inside, trust the types. Transport and framework types stay out of the public surface.
+- **principle-type-system-discipline** — external data (JSON, RPC, CLI args, config, env, database rows)
+  is untyped until a parse function at the boundary returns the typed model; brand semantic primitives
+  (ids, amounts, tokens) so they cannot be swapped.
+- **principle-attack-the-premise** — when guards that share one premise keep being bypassed, test the
+  premise instead of adding another guard.
+- **principle-encode-lessons-in-structure** — every finding that repeats becomes a check (a test, a lint
+  rule, a typed wrapper), not a reminder.
+- **principle-fix-root-causes** — reproduce first, then fix the first state that was wrong.
+
+## The checks
+
+1. **Authorization on every query.** Every server action / route verifies the session and that the row
+   belongs to the user or tenant (RLS or an explicit `WHERE user_id = …`). Never trust a client-supplied id.
+2. **Secrets.** Environment only — not in git, not in client-exposed prefixes, not in logs. `.env*`
+   ignored. On a leak: rotate, then record it.
+3. **Input validation at every boundary.** A schema (zod or equivalent) on every body and query param.
+4. **SQL.** Parameterised only; check any raw query for user input.
+5. **XSS.** No raw HTML injection from user input; sanitise rich text.
+6. **Sessions / CSRF.** httpOnly · secure · sameSite cookies; the session is checked server-side on every
+   request — middleware alone is not enough.
+7. **Open redirects.** Never redirect to an unvalidated `next`/`return` parameter — allow a known prefix.
+8. **Rate limits and webhook signatures.** Login / OTP / reset / checkout / contact endpoints are
+   limited; every webhook verifies its signature.
+9. **Payments.** Amounts computed server-side from the stored plan, never from the client; idempotent
    webhook handlers; test keys never in production.
-10. **PII in logs and errors.** No emails, tokens or full objects in console; error responses leak no stack
+10. **PII in logs and errors.** No emails, tokens or full objects in logs; error responses leak no stack
     trace or SQL.
-11. **Dependencies.** `bun audit` / `npm audit` clean on high/critical; no package for a one-liner.
-12. **Multi-tenancy.** RLS enabled and tested; every admin route role-gated and tested with a non-admin
-    session.
+11. **Dependencies.** `audit` clean on high/critical; no package for a one-liner.
+12. **Multi-tenancy.** Row-level isolation enabled and tested; every admin route role-gated and tested
+    with a non-admin session.
 
 ## How to run the review
 
-- `requesting-code-review` runs the security scan section — start there.
-- Then grep the diff for the risky patterns: `env`, `NEXT_PUBLIC_`, `dangerouslySetInnerHTML`, `` sql` ``,
-  `raw(`, `redirect`, `fetch(`.
+- Start from the diff, not from the whole repo, unless it is a whole-repo audit.
+- Grep the diff for the risky patterns: `env`, client-exposed prefixes, raw HTML injection, string-built
+  SQL, redirects, outbound `fetch`.
 - Confirm each of the 12 or mark it "not applicable" — never skip silently.
-- **Whole-repo or branch-diff review:** the `hermes-security` plugin runs a full scan (threat model →
-  chunked parallel reviewers → independent validators → sealed report). Drive it as the parent through the
-  `security_scan_*` tools and `delegate_task` — recipe in `references/hermes-security-scan.md`.
+- Findings as `file:line — severity (low/med/high/critical) — fix`. High or critical blocks the merge.
 
 ## Pitfalls that keep coming back
 
-- **Request headers are attacker input.** `Host`, `x-forwarded-host`, `x-url` and `cf-connecting-ip` are set
-  by the client unless a proxy in front overwrites them. Never build absolute links (confirmation/claim/
-  reset URLs) from them, and never key a rate limit on them — read the base URL from config.
-- **Email match is not proof of identity.** A public action that treats "this email already has a customer
-  row" as ownership, or a first sign-in that activates an allow-listed admin address without mailbox
-  verification, is an account-takeover path.
-- **Rate limits must actually bind.** A failed-login throttle inside a framework router is bypassed when the
-  code calls the auth API directly in-process — check the call path, not the config.
+- **Request headers are attacker input.** `Host`, `x-forwarded-host` and `x-forwarded-for` are set by the
+  client unless a trusted proxy overwrites them. Never build absolute links from them; never key a rate
+  limit on them.
+- **Email match is not proof of identity.** An action that treats "this email already has a row" as
+  ownership, or a first sign-in that activates an allow-listed address without mailbox verification, is an
+  account-takeover path.
+- **Rate limits must actually bind.** A throttle inside a framework router is bypassed when code calls
+  the auth API directly in-process — check the call path, not the config.
 
-## Report
+## Done when
 
-Findings as `file:line — severity (low/med/high/critical) — fix`. High or critical blocks the merge.
+- [ ] all 12 checks answered or marked not applicable
+- [ ] no high/critical finding open
+- [ ] gateway / boundary input parsed into typed models
+- [ ] no secrets or PII in logs, errors or client bundles

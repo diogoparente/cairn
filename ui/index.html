@@ -112,9 +112,9 @@
 
 <main>
   <section class="card promptbar">
-    <input id="prompt" placeholder="What do you want to do? — your request; builds the prompt for Hermes">
+    <input id="prompt" placeholder="What do you want to do? — your request; builds the prompt for your agent">
     <button id="copy-prompt">Copy prompt</button>
-    <button id="run-hermes">Run in Hermes</button>
+    <button id="run-agent">Run agent</button>
     <span class="toast" id="toast"></span>
   </section>
 
@@ -269,7 +269,7 @@ async function boot() {
     if (!p) return;
     const text = `use dph — ${detail.repo}: ${p}`;
     try { await navigator.clipboard.writeText(text); } catch (e) {}
-    $("toast").textContent = "copied ✓ paste into the Hermes chat";
+    $("toast").textContent = "copied ✓ paste into the agent chat";
     setTimeout(() => { $("toast").textContent = ""; }, 2500);
   };
   $("copy-prompt").onclick = doCopy;
@@ -287,7 +287,7 @@ async function boot() {
   }
   setInterval(poll, 3000);
 
-  $("run-hermes").onclick = async () => {
+  $("run-agent").onclick = async () => {
     const p = $("prompt").value.trim();
     if (!p) { $("toast").textContent = "type the request first"; return; }
     const r = await fetch("/api/run", {

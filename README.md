@@ -26,8 +26,9 @@ decide whether a change holds in production and turns each into a principle with
 | **Verification** | Prove it; don't claim it. | `skills/principle-verification/SKILL.md` |
 
 It is deliberately similar to pstack (poteto-mode + principles), only leaner: one mode plus four
-principles. The deep framework skills (clean-architecture, TDD, jobs-to-be-done, …) stay in the global
-skill library and are called by name when a step is stuck — never copied here.
+principles, each built on a base of pstack principles (see *The base* in each skill and `NOTICE.md`).
+Runtime-agnostic: nothing in `skills/` assumes Hermes, Claude Code, Codex, omp, a language or a framework.
+Deep framework skills stay elsewhere and are called by name only when a step is stuck — never copied here.
 
 Language: everything in this repo — docs, UI copy, commit messages — is written in English.
 
@@ -43,7 +44,7 @@ Language: everything in this repo — docs, UI copy, commit messages — is writ
 |---|---|---|---|
 | 1 | **Frame** — read the repo state; state the gap with its evidence | 3 lines | the gap has a number |
 | 2 | **Spec** — write the PRD (scope, non-goals, criteria, metric, principles touched) | `docs/prd/<slug>.md` | criteria observable · metric named |
-| 3 | **Build** — branch, smallest complete change, tests first, `omp` | branch + commits | typecheck · lint · test · build green |
+| 3 | **Build** — branch, smallest complete change, tests first | branch + commits | all repo gates green |
 | 4 | **Verify** — gates yourself, criteria in the app, principles' checklists | evidence | every criterion checked |
 | 5 | **Land & record** — commit, PR, deploy, measure | `docs/upgrades.md` row | ledger row exists |
 
@@ -54,7 +55,7 @@ no secrets.
 
 | File | What it is |
 |---|---|
-| `plugin.json` | the Agent Plugins v1 manifest — dph installs as a Hermes plugin |
+| `plugin.json` | the Agent Plugins v1 manifest (portable plugin) |
 | `skills/dph-mode/SKILL.md` | the mode (workflow + which principle to load) |
 | `skills/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
 | `skills/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
@@ -69,15 +70,16 @@ no secrets.
 
 ## Using it
 
+**Any agent** (Claude Code, Codex, omp, Hermes, …) — point it at `skills/` (`dph-mode` + the four
+`principle-*` skills; plain `SKILL.md` files with no runtime-specific tools, paths or commands), then say
+*"use dph"* at the start of a task: it runs the five steps and loads the principle the change touches.
+
 **Hermes** — install it as a plugin and enable it:
 
 ```bash
 hermes plugins install diogoparente/dph
 hermes plugins enable dph
 ```
-
-Then say *"use dph"* at the start of a task: it runs the five steps and loads the principle the change
-touches. (`skills/` also works as a skills directory for anything that reads SKILL.md files.)
 
 **In a repo** (once):
 
@@ -90,12 +92,12 @@ then run `scripts/observe.sh <repo>` for the step-1 facts.
 bun ui/server.ts        # http://localhost:4321
 ```
 
-**Run in Hermes** spawns `hermes -z "use dph — <repo>: <request>"` in the repo (log at
-`/tmp/dph-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes
-`docs/workflow.json`.
+**Run agent** spawns the runtime in `DPH_AGENT_CMD` (default `hermes -z`; e.g. `codex exec`, `omp -p`)
+with `use dph — <repo>: <request>` in the repo (log at `/tmp/dph-run-<repo>.log`), and the page polls every
+3 s so the stepper moves as the agent writes `docs/workflow.json`.
 
 Type your request in the **Request** box — *Copy prompt* copies `use dph — <repo>: <your request>` to
-paste in the Hermes chat. Then pick a repo, see the 5-step stepper with the current step lit, the gap and its
+paste in the agent chat. Then pick a repo, see the 5-step stepper with the current step lit, the gap and its
 evidence, branch, the four gate chips, the PRD chips and the ledger table. Click a step to move the cycle;
 edit any field and it saves itself to `docs/workflow.json`; **New cycle** bumps the cycle and clears the
 fields. It scans `$WORKFLOW_ROOT` (default `~/projects`) for git repos.

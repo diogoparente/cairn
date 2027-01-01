@@ -138,7 +138,8 @@ serve({
       if (cur) return Response.json({ ok: false, error: "already running", run: cur }, { status: 409 });
       const log = `/tmp/dph-run-${repo}.log`;
       const fd = openSync(log, "w");
-      const child = spawn("hermes", ["-z", `use dph — ${repo}: ${prompt}`], {
+      const agent = (process.env.DPH_AGENT_CMD ?? "hermes -z").trim().split(/\s+/);
+      const child = spawn(agent[0], [...agent.slice(1), `use dph — ${repo}: ${prompt}`], {
         cwd: join(ROOT, repo),
         detached: true,
         stdio: ["ignore", fd, fd],

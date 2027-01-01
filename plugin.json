@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dph",
   "version": "3.3.0",
-  "description": "dph — Diogo Parente's harness: one mode (dph-mode) and four principles — scalability, UX, security, verification — around a five-step loop.",
+  "description": "dph — Diogo Parente's harness: a runtime-agnostic mode (dph-mode) plus four principles built on pstack — scalability, UX, security, verification — around a five-step loop.",
   "author": {
     "name": "Diogo Parente"
   },
@@ -17,6 +17,7 @@
     "scalability",
     "ux",
     "security",
-    "verification"
+    "verification",
+    "runtime-agnostic"
   ]
 }
