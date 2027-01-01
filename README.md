@@ -1,22 +1,22 @@
-# harness
+# dph
 
-Diogo's lean agent harness: **four priorities — scalability, UX, security, verification — and one workflow**
+dph (Diogo Parente's harness) — my lean agent harness: **four priorities — scalability, UX, security, verification — and one workflow**
 (five steps, one PRD template, one ledger, one gate checklist). Five skills, not a framework library.
 
-The contract lives in **`harness/SKILL.md`** (the mode). Each priority has a pillar skill
-(`scalability`, `ux`, `security`, `verification`) that loads only when the change touches it.
+The contract lives in **`dph/SKILL.md`** (the mode). Each priority has a pillar skill
+(`dph-scalability`, `dph-ux`, `dph-security`, `dph-verification`) that loads only when the change touches it.
 
 ## The idea
 
-Model quality is table stakes; what decides the result is the harness around it. The harness names the
+Model quality is table stakes; what decides the result is the harness around it. dph names the
 things that actually decide whether a change holds in production — and turns each into a checklist:
 
 | Pillar | Question | Where |
 |---|---|---|
-| **Scalability** | Does it hold at 100×? | `scalability/SKILL.md` |
-| **UX** | Is the user's path unbroken? | `ux/SKILL.md` |
-| **Security** | Can auth, money or user data be broken? | `security/SKILL.md` |
-| **Verification** | Prove it; don't claim it. | `verification/SKILL.md` |
+| **Scalability** | Does it hold at 100×? | `dph-scalability/SKILL.md` |
+| **UX** | Is the user's path unbroken? | `dph-ux/SKILL.md` |
+| **Security** | Can auth, money or user data be broken? | `dph-security/SKILL.md` |
+| **Verification** | Prove it; don't claim it. | `dph-verification/SKILL.md` |
 
 It is deliberately similar to a pstack/poteto-mode-style mode, only leaner: one always-loaded mode plus
 four pillars. The deep frameworks (clean-architecture, TDD, jobs-to-be-done, …) stay in the global skill
@@ -45,11 +45,11 @@ no secrets.
 
 | File | What it is |
 |---|---|
-| `harness/SKILL.md` | the mode — the only skill that always loads (workflow + which pillar to load) |
-| `scalability/SKILL.md` | the 12-check scalability pillar (data, queries, queues, limits) |
-| `ux/SKILL.md` | the 12-check UX pillar (states, copy, a11y, responsive, feedback) |
-| `security/SKILL.md` | the 12-check security pillar (auth, money, user data, tenancy) |
-| `verification/SKILL.md` | the verification pillar (gates, tests, oracle, evidence) |
+| `dph/SKILL.md` | the mode — the only skill that always loads (workflow + which pillar to load) |
+| `dph-scalability/SKILL.md` | the 12-check scalability pillar (data, queries, queues, limits) |
+| `dph-ux/SKILL.md` | the 12-check UX pillar (states, copy, a11y, responsive, feedback) |
+| `dph-security/SKILL.md` | the 12-check security pillar (auth, money, user data, tenancy) |
+| `dph-verification/SKILL.md` | the verification pillar (gates, tests, oracle, evidence) |
 | `templates/repo-brief.md` | copy to `<repo>/AGENTS.md` — commands, invariants, definition of done |
 | `templates/docs/prd.md` | the PRD template |
 | `templates/docs/upgrades.md` | the append-only cycle ledger |
@@ -59,7 +59,7 @@ no secrets.
 
 ## Using it
 
-**Hermes** — say *"use harness"* at the start of a task; it runs the five steps and loads the pillar the
+**Hermes** — say *"use dph"* at the start of a task; it runs the five steps and loads the pillar the
 change touches. Install from this repo: copy the five skill folders into `~/.hermes/global-skills/` (or add
 this repo to `skills.external_dirs`).
 
@@ -71,7 +71,7 @@ cp templates/docs/upgrades.md <repo>/docs/upgrades.md
 scripts/observe.sh <repo>
 ```
 
-**Any agent (Claude Code, Codex, Cursor, Hermes)**: `npx skills add diogoparente/harness --all --global`.
+**Any agent (Claude Code, Codex, Cursor, Hermes)**: `npx skills add diogoparente/dph --all --global`.
 
 ## Dashboard
 
@@ -79,11 +79,11 @@ scripts/observe.sh <repo>
 bun ui/server.ts        # http://localhost:4321
 ```
 
-**Correr no Hermes** spawns `hermes -z "use harness — <repo>: <request>"` in the repo (log at
-`/tmp/harness-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes
+**Correr no Hermes** spawns `hermes -z "use dph — <repo>: <request>"` in the repo (log at
+`/tmp/dph-run-<repo>.log`), and the page polls every 3 s so the stepper moves as the agent writes
 `docs/workflow.json`.
 
-Type your request in the **Pedido** box — *Copiar prompt* copies `use harness — <repo>: <your request>` to
+Type your request in the **Pedido** box — *Copiar prompt* copies `use dph — <repo>: <your request>` to
 paste in the Hermes chat. Then pick a repo, see the 5-step stepper with the current step lit, the gap and its
 evidence, branch, the four gate chips, the PRD chips and the ledger table. Click a step to move the cycle;
 edit any field and it saves itself to `docs/workflow.json`; **Novo ciclo** bumps the cycle and clears the
@@ -94,7 +94,7 @@ fields. It scans `$WORKFLOW_ROOT` (default `~/projects`) for git repos.
 - **v1** copied 69 skills into the repo (bloated).
 - **v2** kept only the workflow (`harness` + `security-practices`).
 - **v3** (this one) adds the four pillars — scalability, UX, security, verification — and folds
-  `security-practices` into `security`. Five skills total.
+  `security-practices` into `dph-security`. Five skills total.
 
 ## Licence
 

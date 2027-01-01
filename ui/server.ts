@@ -1,4 +1,4 @@
-// ui/server.ts — the harness dashboard (Bun, zero deps).
+// ui/server.ts — the dph dashboard (Bun, zero deps).
 // Usage: bun ui/server.ts      env: WORKFLOW_ROOT=~/projects  WORKFLOW_PORT=4321
 import { serve } from "bun";
 import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync, statSync, openSync } from "node:fs";
@@ -136,9 +136,9 @@ serve({
       if (!prompt) return Response.json({ ok: false, error: "no prompt" }, { status: 400 });
       const cur = runOf(repo);
       if (cur) return Response.json({ ok: false, error: "already running", run: cur }, { status: 409 });
-      const log = `/tmp/harness-run-${repo}.log`;
+      const log = `/tmp/dph-run-${repo}.log`;
       const fd = openSync(log, "w");
-      const child = spawn("hermes", ["-z", `use harness — ${repo}: ${prompt}`], {
+      const child = spawn("hermes", ["-z", `use dph — ${repo}: ${prompt}`], {
         cwd: join(ROOT, repo),
         detached: true,
         stdio: ["ignore", fd, fd],
@@ -151,7 +151,7 @@ serve({
     if (url.pathname === "/api/log") {
       const repo = url.searchParams.get("repo") ?? "";
       if (!repos().includes(repo)) return new Response("unknown repo", { status: 404 });
-      const f = `/tmp/harness-run-${repo}.log`;
+      const f = `/tmp/dph-run-${repo}.log`;
       return Response.json({ log: existsSync(f) ? readFileSync(f, "utf8").slice(-4000) : "" });
     }
     if (url.pathname === "/api/state" && req.method === "POST") {

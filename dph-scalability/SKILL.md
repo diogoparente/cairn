@@ -1,18 +1,18 @@
 ---
-name: scalability
-description: "Harness pillar — data, queries, queues, limits: does it hold at 100×?"
+name: dph-scalability
+description: "dph pillar — data, queries, queues, limits: does it hold at 100×?"
 version: 1.0.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
-    tags: [harness, scalability, database, queues, performance, architecture]
-    related_skills: [harness, system-design, ddia-systems, clean-architecture]
+    tags: [dph, scalability, database, queues, performance, architecture]
+    related_skills: [dph, system-design, ddia-systems, clean-architecture]
 ---
 
 # Scalability — make it hold at 100×
 
-The scalability pillar of the harness. Run it on any schema, query, endpoint, job or cache change — and on
+The scalability pillar of the dph. Run it on any schema, query, endpoint, job or cache change — and on
 any surface that will see more load.
 
 ## The checks

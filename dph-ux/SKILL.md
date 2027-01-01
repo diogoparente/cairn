@@ -1,18 +1,18 @@
 ---
-name: ux
-description: "Harness pillar — every screen, state, flow and word: the UX gate."
+name: dph-ux
+description: "dph pillar — every screen, state, flow and word: the UX gate."
 version: 1.0.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
-    tags: [harness, ux, accessibility, responsive, copy, states]
-    related_skills: [harness, ux-heuristics, refactoring-ui, improve-app]
+    tags: [dph, ux, accessibility, responsive, copy, states]
+    related_skills: [dph, ux-heuristics, refactoring-ui, improve-app]
 ---
 
 # UX — the user's path, checked
 
-The UX pillar of the harness. Run it on any screen, flow, form or copy change — and before shipping UI.
+The UX pillar of the dph. Run it on any screen, flow, form or copy change — and before shipping UI.
 
 ## The checks
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>harness — workflow</title>
+<title>dph — workflow</title>
 <style>
   :root {
     --bg: #0b0e13;
@@ -106,7 +106,7 @@
 </head>
 <body>
 <header>
-  <div class="brand">harness <span>workflow</span></div>
+  <div class="brand">dph <span>workflow</span></div>
   <select id="repo" title="repo"></select>
 </header>
 
@@ -267,7 +267,7 @@ async function boot() {
   const doCopy = async () => {
     const p = $("prompt").value.trim();
     if (!p) return;
-    const text = `use harness — ${detail.repo}: ${p}`;
+    const text = `use dph — ${detail.repo}: ${p}`;
     try { await navigator.clipboard.writeText(text); } catch (e) {}
     $("toast").textContent = "copiado ✓ cola no chat do Hermes";
     setTimeout(() => { $("toast").textContent = ""; }, 2500);

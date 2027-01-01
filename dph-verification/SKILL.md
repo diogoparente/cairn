@@ -1,18 +1,18 @@
 ---
-name: verification
-description: "Harness pillar — prove the change works: gates, tests, oracle, evidence."
+name: dph-verification
+description: "dph pillar — prove the change works: gates, tests, oracle, evidence."
 version: 1.0.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
-    tags: [harness, verification, testing, gates, evidence, code-review]
-    related_skills: [harness, test-driven-development, requesting-code-review]
+    tags: [dph, verification, testing, gates, evidence, code-review]
+    related_skills: [dph, test-driven-development, requesting-code-review]
 ---
 
 # Verification — prove it, don't claim it
 
-The verification pillar of the harness. Run it before claiming anything is done, and whenever a run is
+The verification pillar of the dph. Run it before claiming anything is done, and whenever a run is
 delegated to another agent.
 
 ## The gate

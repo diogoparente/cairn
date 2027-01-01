@@ -1,23 +1,23 @@
 ---
-name: harness
-description: "Use on every task in Diogo's repos: the lean harness — scalability, UX, security, verification."
+name: dph
+description: "Use on every task in Diogo's repos: dph — scalability, UX, security, verification."
 version: 3.0.0
 author: Diogo Parente
 license: MIT
 metadata:
   hermes:
-    tags: [workflow, harness, prd, gates, verify, scalability, ux, security, verification]
-    related_skills: [scalability, ux, security, verification]
+    tags: [workflow, dph, prd, gates, verify, scalability, ux, security, verification]
+    related_skills: [dph-scalability, dph-ux, dph-security, dph-verification]
 ---
 
-# The harness
+# dph — Diogo Parente's harness
 
 One harness for every change in a Diogo repo. **Four priorities — scalability, UX, security, verification —
 and five steps.** Nothing else is mandatory: the deep frameworks stay in the global skill library and are
 called by name only when a step is stuck.
 
-The repo is `~/projects/harness` (`diogoparente/harness`, private): this mode, four pillar skills
-(`scalability`, `ux`, `security`, `verification`), `templates/` (the repo brief, the PRD, the ledger,
+The repo is `~/projects/dph` (`diogoparente/dph`, public): this mode, four pillar skills
+(`dph-scalability`, `dph-ux`, `dph-security`, `dph-verification`), `templates/` (the repo brief, the PRD, the ledger,
 `workflow.json`), `scripts/observe.sh` and `ui/` (the dashboard). **Keep it lean** — five skills, no
 framework copies.
 
@@ -31,10 +31,10 @@ Load a pillar when the change touches it. Name the pillars in §Spec and let the
 
 | Pillar | Skill | Triggers |
 |---|---|---|
-| **Scalability** | `scalability` | schema, query, index, pagination, queue, job, cache, rate limit, migration, payload, N+1, retries, concurrency |
-| **UX** | `ux` | any screen, flow, form, copy, loading/empty/error state, a11y, responsive, navigation |
-| **Security** | `security` | auth, sessions, money, user data, uploads, tenancy, webhooks, redirects, dependencies |
-| **Verification** | `verification` | before claiming anything done: gates, tests, oracle, evidence, numbers |
+| **Scalability** | `dph-scalability` | schema, query, index, pagination, queue, job, cache, rate limit, migration, payload, N+1, retries, concurrency |
+| **UX** | `dph-ux` | any screen, flow, form, copy, loading/empty/error state, a11y, responsive, navigation |
+| **Security** | `dph-security` | auth, sessions, money, user data, uploads, tenancy, webhooks, redirects, dependencies |
+| **Verification** | `dph-verification` | before claiming anything done: gates, tests, oracle, evidence, numbers |
 
 ## The 5 steps
 
@@ -68,15 +68,15 @@ Stop when the top 3 gaps are below the bar, two cycles in a row failed, or a hum
 
 ## The dashboard
 
-`bun ~/projects/harness/ui/server.ts` → http://localhost:4321 — Bun, zero deps; env `WORKFLOW_ROOT` default
+`bun ~/projects/dph/ui/server.ts` → http://localhost:4321 — Bun, zero deps; env `WORKFLOW_ROOT` default
 `~/projects`, `WORKFLOW_PORT` default 4321; scans every git repo under the root. Start it as a background
 process when the owner wants to watch. Editing `ui/index.html` or `ui/server.ts` leaves the running server on
 the old code — kill it (`lsof -nP -iTCP:4321 -sTCP:LISTEN -t | xargs kill`) and start it again. API, state
 schema and the fake-`hermes` test recipe: `references/dashboard.md`.
 
 The **Pedido** box is where the owner types the request (not the gap): *Copiar prompt* copies
-`use harness — <repo>: <request>` for the chat; **Correr no Hermes** POSTs `/api/run`, and the server spawns
-`hermes -z "use harness — <repo>: <request>"` with cwd = the repo (log `/tmp/harness-run-<repo>.log`, tail
+`use dph — <repo>: <request>` for the chat; **Correr no Hermes** POSTs `/api/run`, and the server spawns
+`hermes -z "use dph — <repo>: <request>"` with cwd = the repo (log `/tmp/dph-run-<repo>.log`, tail
 via `/api/log?repo=`), one run per repo at a time (409 otherwise). The page polls `/api/repo` every 3 s so the
 stepper moves as the agent writes `docs/workflow.json`.
 

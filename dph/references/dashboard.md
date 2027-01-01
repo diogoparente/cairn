@@ -22,14 +22,14 @@ by the UI. Template: `templates/docs/workflow.json`.
 | GET | `/api/repos` | — | `[{name, state}]` for every git repo under the root |
 | GET | `/api/repo?repo=<name>` | — | `{repo, state, ledger, prds, run}` — `ledger` is raw `docs/upgrades.md`, `prds` newest-first, `run` is null or `{pid, started, log}` |
 | POST | `/api/state` | `{repo, patch}` | merges the whitelisted keys (cycle, slug, gap, evidence, step, branch, gates) and stamps `updated` |
-| POST | `/api/run` | `{repo, prompt}` | spawns `hermes -z "use harness — <repo>: <prompt>"` with cwd = the repo, detached, stdout+stderr → `/tmp/harness-run-<repo>.log`; 409 while a run is alive |
+| POST | `/api/run` | `{repo, prompt}` | spawns `hermes -z "use dph — <repo>: <prompt>"` with cwd = the repo, detached, stdout+stderr → `/tmp/dph-run-<repo>.log`; 409 while a run is alive |
 | GET | `/api/log?repo=<name>` | — | last 4 000 chars of the run log |
 
 `repo` is always validated against the scanned list before any path is built.
 
 ## Testing without launching a real Hermes run
 
-1. `WORKFLOW_ROOT=/tmp/wf-demo WORKFLOW_PORT=4399 PATH=/tmp/fakebin:$PATH bun ~/projects/harness/ui/server.ts`
+1. `WORKFLOW_ROOT=/tmp/wf-demo WORKFLOW_PORT=4399 PATH=/tmp/fakebin:$PATH bun ~/projects/dph/ui/server.ts`
 2. `/tmp/wf-demo/demo/.git/` (a directory is enough) plus `docs/workflow.json`, `docs/upgrades.md`, `docs/prd/`.
 3. `/tmp/fakebin/hermes` → `#!/bin/sh` + `echo "fake-hermes: $@"`, `chmod +x`.
 4. `curl -X POST -H 'content-type: application/json' -d '{"repo":"demo","prompt":"x"}' localhost:4399/api/run`
@@ -40,5 +40,5 @@ by the UI. Template: `templates/docs/workflow.json`.
 - Stepper click → `POST /api/state {step}`; fields save on `change`; **Novo ciclo** bumps `cycle`, clears
   the rest, sets `step: 0`.
 - Polls `/api/repo` every 3 s and re-renders unless an input/textarea has focus.
-- Pedido box: **Copiar prompt** copies `use harness — <repo>: <request>`; **Correr no Hermes** POSTs `/api/run`.
+- Pedido box: **Copiar prompt** copies `use dph — <repo>: <request>`; **Correr no Hermes** POSTs `/api/run`.
 - Ledger table parsed from the markdown table in `docs/upgrades.md` (header + rows after the `---` line).
