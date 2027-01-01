@@ -66,9 +66,9 @@ done
 echo "— installed versions:"
 for p in "${PROFILES[@]}"; do
   if [ "$p" = default ]; then
-    v=$(hermes plugins show dph 2>/dev/null | head -1)
+    v=$(hermes plugins show dph 2>&1 | grep -o "dph v[0-9.]*" | head -1)
   else
-    v=$(hermes -p "$p" plugins show dph 2>/dev/null | head -1)
+    v=$(hermes -p "$p" plugins show dph 2>&1 | grep -o "dph v[0-9.]*" | head -1)
   fi
   echo "  $p: $v"
 done
