@@ -1,11 +1,11 @@
 # Changelog
 
-Notable changes to cairn. Versions follow semver: every release is a git tag `vX.Y.Z`, a GitHub release, and
-the installed plugin updated in every profile (`scripts/release.sh`). Versioning starts at v0.0.1.
+Notable changes to cairn. Versions follow semver: every release is a git tag `vX.Y.Z` and a GitHub release
+(`scripts/release.sh`). Versioning starts at v0.0.1.
 
 ## v0.3.0 — 2027-01-01
 
-- skills live once: skills/core and skills/principles; no flat symlinks; Hermes reads the folder through skills.external_dirs
+- skills live once: skills/core and skills/principles; no flat symlinks; agents read the folder directly (recursive skill scan)
 
 ## v0.2.1 — 2027-01-01
 

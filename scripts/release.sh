@@ -4,7 +4,7 @@
 #   scripts/release.sh 3.3.0 "one-line summary"
 #
 # Does: bump plugin.json, prepend CHANGELOG.md, commit + tag vX.Y.Z, push main + tag,
-# create the GitHub release, then update the installed plugin in every Hermes profile.
+# create the GitHub release, and list the skills on disk (nothing to reinstall).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

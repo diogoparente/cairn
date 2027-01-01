@@ -82,9 +82,9 @@ no secrets.
 commands), then say *"use cairn"* at the start of a task: it runs the five steps and loads the principle
 the change touches.
 
-**Hermes** — add the repo's `skills/` folder to `skills.external_dirs` in the profile's `config.yaml`.
-Hermes's skill scan is recursive, so it picks up `core/` and `principles/` as they are (the Hermes plugin
-loader only reads one level, so the plugin manifest is metadata, not the install path).
+**Install** — point the agent's skills setting (its external skills dirs) at the repo's `skills/` folder.
+The scan must be recursive, because the skills sit in `core/` and `principles/` — every agent that reads
+`SKILL.md` files ships that; the plugin loader that reads one level does not.
 
 **In a repo** (once):
 
@@ -130,11 +130,10 @@ It certifies that the change can be read; it never replaces the gates or the pri
 
 ## Releasing
 
-Versions live in `plugin.json` (currently 3.2.0). Every release is a git tag `vX.Y.Z`, a GitHub release,
-and the installed plugin updated in every Hermes profile:
+Versions live in `plugin.json`. Every release is a git tag `vX.Y.Z` plus a GitHub release:
 
 ```bash
-scripts/release.sh 3.3.0 "one-line summary"
+scripts/release.sh 0.3.1 "one-line summary"
 ```
 
 The script bumps `plugin.json`, prepends `CHANGELOG.md`, commits, tags, pushes main + tag, creates the
