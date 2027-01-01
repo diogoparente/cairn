@@ -5,10 +5,6 @@ disable-model-invocation: true
 version: 1.1.0
 author: Diogo Parente
 license: MIT
-metadata:
-  hermes:
-    tags: [dph, ux, accessibility, responsive, copy, states]
-    related_skills: [dph-mode, principle-verification, ux-heuristics, refactoring-ui, improve-app]
 ---
 
 # UX — the user's path, checked

@@ -5,10 +5,6 @@ disable-model-invocation: true
 version: 2.1.0
 author: Diogo Parente
 license: MIT
-metadata:
-  hermes:
-    tags: [dph, security, owasp, saas, auth, rls, secrets, review]
-    related_skills: [dph-mode, principle-verification, requesting-code-review, production-readiness-audit]
 ---
 
 # Security — the gate

@@ -1,4 +1,4 @@
-# Repo brief — copy to `<repo>/AGENTS.md`
+# Repo brief
 
 <!-- Fill the <…> bits and keep it ≤150 lines — the harness audit penalises padded briefs. -->
 

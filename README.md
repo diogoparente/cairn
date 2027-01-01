@@ -60,7 +60,7 @@ no secrets.
 | `skills/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
 | `skills/principle-security/SKILL.md` | auth, money, user data, tenancy |
 | `skills/principle-verification/SKILL.md` | gates, tests, oracle, evidence |
-| `templates/repo-brief.md` | copy to `<repo>/AGENTS.md` — commands, invariants, definition of done |
+| `templates/repo-brief.md` | the repo brief template — commands, invariants, definition of done |
 | `templates/docs/prd.md` | the PRD template |
 | `templates/docs/upgrades.md` | the append-only cycle ledger |
 | `templates/docs/workflow.json` | the cycle state the dashboard reads/writes |
@@ -81,11 +81,8 @@ touches. (`skills/` also works as a skills directory for anything that reads SKI
 
 **In a repo** (once):
 
-```bash
-cp templates/repo-brief.md <repo>/AGENTS.md
-cp templates/docs/upgrades.md <repo>/docs/upgrades.md
-scripts/observe.sh <repo>
-```
+Copy `templates/repo-brief.md` into the repo as its brief and `templates/docs/upgrades.md` into `docs/`;
+then run `scripts/observe.sh <repo>` for the step-1 facts.
 
 ## Dashboard
 

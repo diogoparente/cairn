@@ -5,10 +5,6 @@ disable-model-invocation: true
 version: 1.1.0
 author: Diogo Parente
 license: MIT
-metadata:
-  hermes:
-    tags: [dph, verification, testing, gates, evidence, code-review]
-    related_skills: [dph-mode, principle-security, test-driven-development, requesting-code-review]
 ---
 
 # Verification — prove it, don't claim it

@@ -5,10 +5,6 @@ disable-model-invocation: true
 version: 1.1.0
 author: Diogo Parente
 license: MIT
-metadata:
-  hermes:
-    tags: [dph, scalability, database, queues, performance, architecture]
-    related_skills: [dph-mode, principle-verification, system-design, ddia-systems, clean-architecture]
 ---
 
 # Scalability — make it hold at 100×
