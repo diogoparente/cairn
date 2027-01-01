@@ -4,8 +4,8 @@
 
 Everything here is original:
 
-- `harness/SKILL.md` — the workflow
-- `security-practices/SKILL.md` — the 12-check security gate
+- `harness/SKILL.md` — the mode: the workflow and the four pillars
+- `scalability/SKILL.md`, `ux/SKILL.md`, `security/SKILL.md`, `verification/SKILL.md` — the pillar checks
 - `templates/` — repo brief, PRD, upgrades ledger
 - `scripts/observe.sh` — step-1 facts helper
 - `ui/` — the dashboard (server.ts + index.html)
