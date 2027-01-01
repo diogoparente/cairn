@@ -14,7 +14,7 @@ dph (Diogo Parente's harness) is a small, **runtime-agnostic** harness for any c
 — scalability, UX, security, verification — around a five-step loop.** Any agent that reads `SKILL.md`
 files can use it; nothing here assumes a particular agent program, language or framework.
 
-Repo: `diogoparente/dph` — this mode + `skills/principle-*` (the four principles), `templates/` (repo
+Repo: `diogoparente/dph` — this mode + `skills/principles/principle-*` (the four principles), `templates/` (repo
 brief, PRD, ledger, `workflow.json`), `scripts/observe.sh`, `ui/` (optional dashboard).
 
 ## Non-negotiables

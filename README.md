@@ -10,8 +10,12 @@ dph-mode  ──►  principle-scalability
           └──►  principle-verification
 ```
 
-The mode (`skills/dph-mode/SKILL.md`) holds the loop and the rules; each principle loads only when the
+The mode (`skills/core/dph-mode/SKILL.md`) holds the loop and the rules; each principle loads only when the
 change touches it.
+
+`skills/` is organised in two levels — `core/` (the modes) and `principles/` (the four principles) — with
+flat symlinks at `skills/<name>` so Agent Plugins v1 discovery (which only reads one level) still finds all
+six. On Windows enable `git config core.symlinks true` before cloning.
 
 ## The idea
 
@@ -20,10 +24,10 @@ decide whether a change holds in production and turns each into a principle with
 
 | Principle | Question | Where |
 |---|---|---|
-| **Scalability** | Does it hold at 100×? | `skills/principle-scalability/SKILL.md` |
-| **UX** | Is the user's path unbroken? | `skills/principle-ux/SKILL.md` |
-| **Security** | Can auth, money or user data be broken? | `skills/principle-security/SKILL.md` |
-| **Verification** | Prove it; don't claim it. | `skills/principle-verification/SKILL.md` |
+| **Scalability** | Does it hold at 100×? | `skills/principles/principle-scalability/SKILL.md` |
+| **UX** | Is the user's path unbroken? | `skills/principles/principle-ux/SKILL.md` |
+| **Security** | Can auth, money or user data be broken? | `skills/principles/principle-security/SKILL.md` |
+| **Verification** | Prove it; don't claim it. | `skills/principles/principle-verification/SKILL.md` |
 
 The design borrows the mode-plus-principles style of skill libraries, only leaner: one mode plus four
 principles, each resting on a handful of durable engineering principles (see *The principles behind it*
@@ -56,12 +60,12 @@ no secrets.
 | File | What it is |
 |---|---|
 | `plugin.json` | the Agent Plugins v1 manifest (portable plugin) |
-| `skills/dph-mode/SKILL.md` | the mode (workflow + which principle to load) |
-| `skills/dph-interactive/SKILL.md` | interactive mode — `dph --interactive`: the loop steered by a grilling round |
-| `skills/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
-| `skills/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
-| `skills/principle-security/SKILL.md` | auth, money, user data, tenancy |
-| `skills/principle-verification/SKILL.md` | gates, tests, oracle, evidence |
+| `skills/core/dph-mode/SKILL.md` | the mode (workflow + which principle to load) |
+| `skills/core/dph-interactive/SKILL.md` | interactive mode — `dph --interactive`: the loop steered by a grilling round |
+| `skills/principles/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
+| `skills/principles/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
+| `skills/principles/principle-security/SKILL.md` | auth, money, user data, tenancy |
+| `skills/principles/principle-verification/SKILL.md` | gates, tests, oracle, evidence |
 | `templates/repo-brief.md` | the repo brief template — commands, invariants, definition of done |
 | `templates/docs/prd.md` | the PRD template |
 | `templates/docs/upgrades.md` | the append-only cycle ledger |
