@@ -65,7 +65,7 @@ no secrets.
 | `plugin.json` | the Agent Plugins v1 manifest (portable plugin) |
 | `skills/core/cairn-mode/SKILL.md` | the mode (workflow + which principle to load) |
 | `skills/core/cairn-interactive/SKILL.md` | interactive mode — `cairn --interactive`: the loop steered by a grilling round |
-| `skills/core/cairn-story/SKILL.md` | story review — `cairn --story`: a fresh reader rebuilds the goal from the commits |
+| `skills/core/cairn-story/SKILL.md` | step 4b — story review: a fresh reader rebuilds the goal from the commits |
 | `skills/principles/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
 | `skills/principles/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
 | `skills/principles/principle-security/SKILL.md` | auth, money, user data, tenancy |
@@ -116,10 +116,10 @@ each with a recommended answer, looks every fact up itself, waits for the answer
 `docs/prd/<slug>.md` under `## Decisions`. Use it for loose requests or real trade-offs; never in
 autonomous runs.
 
-## Story review (cairn --story)
+## Story review — step 4b
 
-`cairn --story` — or *"use cairn in story mode"* — is the reconstruction gate, run after Verify and before
-Land & record. A **reader** with a fresh context gets only the commit series (no PRD, no prompt, no branch
+Step **4b** of the loop is the reconstruction gate, run after Verify and before Land & record. It is part
+of every cycle, not a flag. A **reader** with a fresh context gets only the commit series (no PRD, no prompt, no branch
 name, no ledger) and rebuilds the goal of the change in `docs/prd/<slug>.reconstruction.md` — Problem,
 Outcome, Scope, Out of scope, Acceptance, Principles touched, every claim citing a path or a test. A
 **judge** compares that reconstruction to the PRD on those six lines: `MATCH` only with zero

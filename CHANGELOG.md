@@ -5,7 +5,7 @@ the installed plugin updated in every profile (`scripts/release.sh`). Versioning
 
 ## v0.2.0 — 2027-01-01
 
-- story principle + cairn --story: a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back (max 3 rounds); cairn-mode gains step 4b
+- story principle + story review (step 4b): a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back (max 3 rounds); cairn-mode gains step 4b
 
 ## v0.1.0 — 2027-01-01
 

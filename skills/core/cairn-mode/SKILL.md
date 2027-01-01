@@ -57,8 +57,10 @@ you apply it; name it in the spec — its checklist decides "done".
 | 2 | **Spec** — write the PRD, naming the principles touched | `docs/prd/<slug>.md` | criteria observable · metric named |
 | 3 | **Build** — branch, smallest complete change, tests first | branch + commits | all repo gates green |
 | 4 | **Verify** — gates yourself, criteria in the app, principles' checklists | evidence | every criterion checked |
-| 4b | **Story review** — `cairn-story` (`cairn --story`): a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back | `docs/prd/<slug>.reconstruction.md` | `MATCH`, or 3 rounds and a human |
+| 4b | **Story review** — `cairn-story`: a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back | `docs/prd/<slug>.reconstruction.md` | `MATCH`, or 3 rounds and a human |
 | 5 | **Land & record** — commit `type(scope): …`, PR/merge, deploy, measure | `docs/upgrades.md` row | the ledger row exists |
+
+Step 4b runs on every cycle — it is part of the loop, not a flag.
 
 After step 5, go back to step 1 and pick the next-highest gap:
 

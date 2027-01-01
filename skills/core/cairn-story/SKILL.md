@@ -1,21 +1,17 @@
 ---
 name: cairn-story
-description: "Use for cairn --story: a fresh reader rebuilds the goal from the commits; discrepancies loop back."
+description: "Cairn step 4b: a fresh reader rebuilds the goal from the commits."
 disable-model-invocation: true
-mode: true
-icon: book-open
-color: green
-reminder: The user said "cairn --story", "story review" or "factory mode"? Run cairn-story — a fresh reader reconstructs the goal from the commit series, and discrepancies loop back to an implementer.
 ---
 
-# cairn — story review (the reconstruction gate)
+# cairn — story review (step 4b: the reconstruction gate)
 
-`cairn --story` — say **"use cairn in story mode"** — is the gate that certifies the change can be read.
-A reader with no context rebuilds the goal of the change from its **commit series** alone; a judge
-compares that reconstruction to the PRD; discrepancies go back to an implementer; repeat until they match.
+Step **4b of the cairn loop** — run on every cycle, between **4 Verify** (gates green, criteria ticked)
+and **5 Land & record**. It is not a flag and not an option. A reader with no context rebuilds the goal of
+the change from its **commit series** alone; a judge compares that reconstruction to the PRD;
+discrepancies go back to an implementer; repeat until they match.
 
-It runs **after step 4 Verify** (gates green, criteria ticked) and **before step 5 Land & record**. It
-certifies legibility — it never replaces the gates or the principles.
+It certifies legibility — it never replaces the gates or the principles.
 
 ## Preconditions
 
