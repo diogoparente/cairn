@@ -3,6 +3,10 @@
 Notable changes to cairn. Versions follow semver: every release is a git tag `vX.Y.Z` and a GitHub release
 (`scripts/release.sh`). Versioning starts at v0.0.1.
 
+## v0.4.0 — 2027-01-02
+
+- cairn-publish: when the human says publish after a verification agent and the human accepted the change, run step 5 only — check the verified tree is the tree you land, land it, prove the live artifact, record once. No re-running gates, no re-ticking criteria, no story review.
+
 ## v0.3.0 — 2027-01-01
 
 - skills live once: skills/core and skills/principles; no flat symlinks; agents read the folder directly (recursive skill scan)
