@@ -29,8 +29,6 @@ ledger, `workflow.json`), `scripts/observe.sh`, `ui/` (optional dashboard).
   and cite the numbers. Never weaken a gate to pass one (no skipped tests, no `--no-verify`, no new
   excludes, no disabled rule).
 - **Verify independently** of whoever wrote the code; tick the acceptance criteria one by one in the app.
-  *Exception:* when the human says **publish** and hands you a change a verification agent already
-  verified — `cairn-publish` runs step 5 only and does not repeat the verification.
 - **One change per cycle.** Record it in `docs/upgrades.md` (append-only) and update
   `docs/workflow.json` after each step.
 - **No secrets** in output, logs or commits. **Say plainly what was not verified.**
@@ -60,7 +58,7 @@ you apply it; name it in the spec — its checklist decides "done".
 | 3 | **Build** — branch, smallest complete change, tests first | branch + commits | all repo gates green |
 | 4 | **Verify** — gates yourself, criteria in the app, principles' checklists | evidence | every criterion checked |
 | 4b | **Story review** — `cairn-story`: a fresh reader rebuilds the goal from the commit series; judge compares to the PRD; discrepancies loop back | `docs/prd/<slug>.reconstruction.md` | `MATCH`, or 3 rounds and a human |
-| 5 | **Land & record** — commit `type(scope): …`, PR/merge, deploy, measure (or `cairn-publish` when the human says *publish*: land an already-verified change, this step only) | `docs/upgrades.md` row | the ledger row exists |
+| 5 | **Land & record** — commit `type(scope): …`, PR/merge, deploy, measure | `docs/upgrades.md` row | the ledger row exists |
 
 Step 4b runs on every cycle — it is part of the loop, not a flag.
 
@@ -81,13 +79,6 @@ The **Request** box builds the prompt `use cairn — <repo>: <request>`: *Copy p
 clipboard for any agent chat; **Run agent** POSTs `/api/run`, and the server spawns the runtime named by
 `CAIRN_AGENT_CMD` (see `README.md`) with that prompt and cwd = the repo (log `/tmp/cairn-run-<repo>.log`).
 One run per repo at a time.
-
-## Publishing an already-verified change
-
-Verification can be delegated. When a verification agent already verified the change and the human says
-**publish**, run step 5 only — the `cairn-publish` skill: check the verified tree is the tree you land,
-land it, prove the live artifact with one check, record once. No re-running gates, no re-ticking criteria,
-no story review.
 
 ## Interactive mode
 

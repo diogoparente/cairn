@@ -28,10 +28,7 @@ The verification principle of cairn. It applies to any codebase, any language, a
   report the real numbers (N pass / N fail), never "all green".
 - **Never weaken a gate to pass:** no skipped tests, no `--no-verify`, no new exclude or ignore entry, no
   disabled rule, no `@ts-ignore` / `type: ignore` sprawl. Fix the cause or say plainly why not.
-- **Re-run the gates yourself.** Another agent's report is a claim, not proof — *unless* the human puts you
-  in the publisher role: a verification agent verified, the human accepted the evidence and said *publish*.
-  Then you check the verified tree is the tree you land and prove the publication (`cairn-publish`); you do
-  not re-run the gates.
+- **Re-run the gates yourself.** Another agent's report is a claim, not proof.
 - **A piped gate has no exit status.** `cmd | tail` returns `tail`'s status; use pipefail or read the first
   command's status.
 - **A gate that went green by excluding files is not green.** Read lint/typecheck config diffs as

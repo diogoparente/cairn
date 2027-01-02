@@ -1,8 +1,8 @@
 # cairn
 
-**cairn** — a stack of stones that marks the trail. A small, runtime-agnostic skill plugin: one **mode**,
-an interactive mode, a story-review gate and a publish step, around five **principles** — scalability, UX,
-security, verification, story — and a five-step loop. Nine skills, not a framework library.
+**cairn** — a stack of stones that marks the trail. A small, runtime-agnostic skill plugin: one **mode** and four **principles** —
+scalability, UX, security, verification, story — around a five-step loop, plus an interactive mode and a
+story-review gate. Eight skills, not a framework library.
 
 ```
 cairn-mode ──►  principle-scalability
@@ -64,7 +64,6 @@ no secrets.
 | `skills/core/cairn-mode/SKILL.md` | the mode (workflow + which principle to load) |
 | `skills/core/cairn-interactive/SKILL.md` | interactive mode — `cairn --interactive`: the loop steered by a grilling round |
 | `skills/core/cairn-story/SKILL.md` | step 4b — story review: a fresh reader rebuilds the goal from the commits |
-| `skills/core/cairn-publish/SKILL.md` | step 5 only — publish: land a change a verification agent and the human already verified |
 | `skills/principles/principle-scalability/SKILL.md` | data, queries, queues, limits — does it hold at 100×? |
 | `skills/principles/principle-ux/SKILL.md` | states, copy, a11y, responsive, feedback |
 | `skills/principles/principle-security/SKILL.md` | auth, money, user data, tenancy |
@@ -81,8 +80,7 @@ no secrets.
 
 **Any agent** — point it at `skills/` (plain `SKILL.md` files, no runtime-specific tools, paths or
 commands), then say *"use cairn"* at the start of a task: it runs the five steps and loads the principle
-the change touches. When the change is already verified and you say *"publish"*, it runs step 5 only
-(`cairn-publish`) — no re-verification.
+the change touches.
 
 **Install** — point the agent's skills setting (its external skills dirs) at the repo's `skills/` folder.
 The scan must be recursive, because the skills sit in `core/` and `principles/` — every agent that reads
