@@ -1,6 +1,6 @@
 # cairn
 
-**cairn** — a stack of stones that marks the trail. A small, runtime-agnostic skill plugin: one **mode** and four **principles** —
+**cairn** — a stack of stones that marks the trail. A small, runtime-agnostic skill plugin: one **mode** and five **principles** —
 scalability, UX, security, verification, story — around a five-step loop, plus an interactive mode and a
 story-review gate. Eight skills, not a framework library.
 
