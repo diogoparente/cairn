@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cairn",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "cairn — a stack of stones that marks the trail: a runtime-agnostic harness — modes (cairn-mode, cairn-interactive), a story-review gate (cairn-story) and five principles — scalability, UX, security, verification, story — around a five-step loop.",
   "author": {
     "name": "Diogo Parente"
